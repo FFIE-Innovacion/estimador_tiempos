@@ -1,0 +1,299 @@
+﻿archivo,contenido_archivo,columna,unidad,descripcion,tipo,pct_no_nulo,ejemplo
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",en_ventana,0/1,1 = la unidad está en la ventana sin sesgo del detalle (entra a estadísticos y PERT),numérico,100.0,1
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,LLAVE
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",id,texto,"Identificador: llave MEN, No. proyecto obra o número de contrato",texto,100.0,
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",depto,texto,Departamento normalizado (mayúsculas sin tildes); MULTIDEPARTAMENTO si la unidad abarca varios,texto,98.4,NARINO
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",region,texto,Región FFIE (moda de las llaves),texto,97.8,Eje Cafetero Y Pacífico
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",anio_inicio,año,Año del acta de inicio (cohorte),numérico,91.4,2020.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",terminado,0/1,1 = terminada con fecha real ≤ corte (ver TERMINADO),numérico,100.0,0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",fuente_plazo,texto,"Origen del plazo inicial: acta de servicio, contrato de grupo CSI (heredado) o Calculadora",texto,84.2,Acta de servicio (Formulario)
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",plazo_ini,días,PLAZO_INICIAL,numérico,84.2,319.59375
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",plazo_vig,días,PLAZO_VIGENTE,numérico,90.2,2347.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",t_inicio_obra,días,INICIO_OBRA,numérico,82.3,1603.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",t_ejec_obra,días,EJECUCION_OBRA (bruta),numérico,71.0,918.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",t_total,días,FINALIZACION_OBRA (bruta),numérico,73.4,2105.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",d_plazo,días,DELTA_PLAZO = plazo vigente − inicial,numérico,82.9,2027.40625
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",d_inicio,días,DELTA_INICIO,numérico,17.9,1496.46875
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",d_ejec,días,DELTA_EJECUCION (bruta),numérico,16.9,552.75
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",d_total,días,DELTA_FINALIZACION (bruta),numérico,72.2,1633.21875
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",r_total,veces,Razón finalización bruta / plazo inicial,numérico,72.2,4.461813605352057
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",susp_ejec,días,Días suspendidos entre inicio de obra y terminación real,numérico,79.0,0.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",susp_total,días,Días suspendidos entre acta de inicio y terminación real,numérico,79.0,0.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",fuente_susp,texto,"Origen del descuento: novedades (intervalos), total Calculadora/CSI o sin registro",texto,100.0,Novedades (intervalos recortados a la ventana)
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",t_ejec_neta,días,EJECUCION_OBRA_NETA,numérico,58.8,768.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",t_total_neta,días,FINALIZACION_OBRA_NETA,numérico,61.2,1955.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",d_ejec_neta,días,Δ ejecución neta,numérico,10.7,402.75
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",d_total_neta,días,Δ finalización neta,numérico,60.1,1483.21875
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",pct_tiempo_suspendido,proporción,susp_total / t_total,numérico,61.2,0.0712589073634204
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",dur_ejec_obs,días,Ejecución observada: terminadas = real; en curso = inicio de obra → corte (para Kaplan-Meier),numérico,82.7,727.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",dur_total_obs,días,Finalización observada: terminadas = real; en curso = acta de inicio → corte,numérico,91.2,2330.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",valor,COP,Monto de la unidad (ver MONTO),numérico,99.6,4233917201.0
+01_base_unidades.csv,"Una fila por unidad (llave, proyecto o contrato) con todas las variables",valor_sim,COP,Monto usado en la similitud (sin topes; deflactado si hay índice),numérico,92.0,4233917201.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,variable,texto,Código de la variable analítica (hoja Variables),texto,100.0,PLAZO_INICIAL
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,ambito,texto,"NACIONAL, REGION o DEPARTAMENTO",texto,100.0,NACIONAL
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,nombre_ambito,texto,Nombre de la región o departamento,texto,100.0,Nacional
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,n,unidades,Número de unidades con dato,numérico,100.0,138
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,media,días,Media aritmética Σx/n,numérico,51.7,237.31159420289856
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,mediana,días,Percentil 50,numérico,51.7,242.5
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,de,días,Desviación estándar muestral √[Σ(x−media)²/(n−1)],numérico,51.7,125.56010575244056
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,cv,proporción,Coeficiente de variación = DE / media,numérico,51.3,0.5290938530592322
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,minimo,días,Mínimo,numérico,51.7,31.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,p10,días,Percentil 10,numérico,51.7,90.7
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,p25,días,Percentil 25,numérico,51.7,153.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,p75,días,Percentil 75,numérico,51.7,305.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,p80,días,Percentil 80 (referencia de compromiso / reserva),numérico,51.7,335.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,p90,días,Percentil 90,numérico,51.7,374.9999999999999
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,maximo,días,Máximo,numérico,51.7,803.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,n_delta,unidades,Unidades con Δ calculable,numérico,51.7,138.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,delta_media,días,Media de Δ = plazo real calendario − plazo inicial,numérico,26.8,570.3623188405797
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,delta_mediana,días,Mediana de Δ = plazo real calendario − plazo inicial,numérico,26.8,445.5
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,delta_de,días,Desviación estándar de Δ = plazo real calendario − plazo inicial,numérico,26.7,422.6477876889685
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pct_delta_positivo,proporción,Proporción de unidades con Δ > 0 (real mayor que lo pactado),numérico,26.8,0.9927536231884058
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,n_razon,unidades,Unidades con razón calculable,numérico,51.7,138.0
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,razon_p10,veces,"Razón real/pactado, P10",numérico,26.8,1.9017291713451607
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,razon_mediana,veces,"Razón real/pactado, mediana",numérico,26.8,3.171211346792742
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,razon_p90,veces,"Razón real/pactado, P90",numérico,26.8,6.923443223443224
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pert_a,días,Optimista a = P10,numérico,51.7,90.7
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pert_m,días,"Más probable m = moda KDE (n ≥ 15) o mediana, acotada a [a, b]",numérico,51.7,255.8988062622309
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pert_b,días,Pesimista b = P90,numérico,51.7,374.9999999999999
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,m_metodo,texto,Método de m: moda_kde o mediana,texto,100.0,moda_kde
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pert_te,días,Duración esperada te = (a + 4m + b) / 6,numérico,51.7,248.21587084148723
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pert_sigma_6,días,σ clásico = (b − a) / 6 (supone extremos; subestima),numérico,51.7,47.38333333333332
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,pert_sigma_p1090,días,"σ recomendado = (b − a) / 2,5631 (a, b = P10, P90)",numérico,51.7,110.92036986461704
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,publicable,0/1,1 = n ≥ 5 (se publican valores),numérico,100.0,1
+02_estadisticos.csv,Estadísticos y PERT por nivel × variable × detalle × ámbito,estimable_pert,0/1,1 = n ≥ 15 (se estima PERT en ese ámbito),numérico,100.0,1
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,clave,texto,Clave de búsqueda nivel|variable|detalle|departamento (o |banda),texto,100.0,
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,variable,texto,Código de la variable analítica (hoja Variables),texto,100.0,PLAZO_INICIAL
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,departamento,texto,Departamento normalizado,texto,100.0,AMAZONAS
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,region,texto,Región FFIE (moda de las llaves),texto,100.0,Centro Sur
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,n_departamento,unidades,Unidades del departamento en la ventana,numérico,100.0,2
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,ambito_usado,texto,"Ámbito del que sale el PERT: DEPARTAMENTO, REGION, NACIONAL o CONTRATO-… (sustituto)",texto,100.0,NACIONAL
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,n_usado,unidades,n del ámbito usado,numérico,100.0,138
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,media,días,Media aritmética Σx/n,numérico,100.0,237.31159420289856
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,mediana,días,Percentil 50,numérico,100.0,242.5
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,de,días,Desviación estándar muestral √[Σ(x−media)²/(n−1)],numérico,100.0,125.56010575244056
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,delta_media,días,Media de Δ = plazo real calendario − plazo inicial,numérico,49.9,570.3623188405797
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,delta_mediana,días,Mediana de Δ = plazo real calendario − plazo inicial,numérico,49.9,445.5
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,delta_de,días,Desviación estándar de Δ = plazo real calendario − plazo inicial,numérico,49.9,422.6477876889685
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,razon_p10,veces,"Razón real/pactado, P10",numérico,49.9,1.9017291713451607
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,razon_mediana,veces,"Razón real/pactado, mediana",numérico,49.9,3.171211346792742
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,razon_p90,veces,"Razón real/pactado, P90",numérico,49.9,6.923443223443224
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,pert_a,días,Optimista a = P10,numérico,100.0,90.7
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,pert_m,días,"Más probable m = moda KDE (n ≥ 15) o mediana, acotada a [a, b]",numérico,100.0,255.8988062622309
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,pert_b,días,Pesimista b = P90,numérico,100.0,374.9999999999999
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,m_metodo,texto,Método de m: moda_kde o mediana,texto,100.0,moda_kde
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,pert_te,días,Duración esperada te = (a + 4m + b) / 6,numérico,100.0,248.21587084148723
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,pert_sigma_6,días,σ clásico = (b − a) / 6 (supone extremos; subestima),numérico,100.0,47.38333333333332
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,pert_sigma_p1090,días,"σ recomendado = (b − a) / 2,5631 (a, b = P10, P90)",numérico,100.0,110.92036986461704
+03_pert_asignado.csv,PERT asignado por nivel × variable × detalle × departamento con respaldo,p80,días,Percentil 80 (referencia de compromiso / reserva),numérico,100.0,335.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,variable,texto,Código de la variable analítica (hoja Variables),texto,100.0,EJECUCION_OBRA
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,banda,1–5,Quintil de monto dentro de nivel × detalle (1 = menor),numérico,100.0,1
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,valor_min,COP,Monto mínimo de la banda,numérico,100.0,970818592.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,valor_max,COP,Monto máximo de la banda,numérico,100.0,3193773812.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,n,unidades,Número de unidades con dato,numérico,100.0,8
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,media,días,Media aritmética Σx/n,numérico,75.8,481.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,mediana,días,Percentil 50,numérico,75.8,424.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,de,días,Desviación estándar muestral √[Σ(x−media)²/(n−1)],numérico,75.8,286.41229023908875
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,cv,proporción,Coeficiente de variación = DE / media,numérico,75.8,0.5954517468588124
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,minimo,días,Mínimo,numérico,75.8,206.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,p10,días,Percentil 10,numérico,75.8,206.7
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,p25,días,Percentil 25,numérico,75.8,337.5
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,p75,días,Percentil 75,numérico,75.8,548.25
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,p80,días,Percentil 80 (referencia de compromiso / reserva),numérico,75.8,548.6
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,p90,días,Percentil 90,numérico,75.8,716.9999999999999
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,maximo,días,Máximo,numérico,75.8,1109.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,n_delta,unidades,Unidades con Δ calculable,numérico,75.8,0.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,delta_media,días,Media de Δ = plazo real calendario − plazo inicial,numérico,38.7,422.0384615384616
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,delta_mediana,días,Mediana de Δ = plazo real calendario − plazo inicial,numérico,38.7,405.5
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,delta_de,días,Desviación estándar de Δ = plazo real calendario − plazo inicial,numérico,38.7,222.32057588432625
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pct_delta_positivo,proporción,Proporción de unidades con Δ > 0 (real mayor que lo pactado),numérico,38.7,1.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,n_razon,unidades,Unidades con razón calculable,numérico,75.8,0.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,razon_p10,veces,"Razón real/pactado, P10",numérico,38.7,2.315711462450593
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,razon_mediana,veces,"Razón real/pactado, mediana",numérico,38.7,5.66437188565434
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,razon_p90,veces,"Razón real/pactado, P90",numérico,38.7,13.258064516129032
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pert_a,días,Optimista a = P10,numérico,75.8,206.7
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pert_m,días,"Más probable m = moda KDE (n ≥ 15) o mediana, acotada a [a, b]",numérico,75.8,424.0
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pert_b,días,Pesimista b = P90,numérico,75.8,716.9999999999999
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,m_metodo,texto,Método de m: moda_kde o mediana,texto,100.0,mediana
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pert_te,días,Duración esperada te = (a + 4m + b) / 6,numérico,75.8,436.6166666666666
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pert_sigma_6,días,σ clásico = (b − a) / 6 (supone extremos; subestima),numérico,75.8,85.04999999999998
+04_pert_por_monto.csv,Estadísticos y PERT por banda de monto,pert_sigma_p1090,días,"σ recomendado = (b − a) / 2,5631 (a, b = P10, P90)",numérico,75.8,199.09484608481912
+05_cortes_bandas_monto.csv,Límites de las bandas de monto,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+05_cortes_bandas_monto.csv,Límites de las bandas de monto,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+05_cortes_bandas_monto.csv,Límites de las bandas de monto,banda,1–5,Quintil de monto dentro de nivel × detalle (1 = menor),numérico,100.0,1
+05_cortes_bandas_monto.csv,Límites de las bandas de monto,valor_min,COP,Monto mínimo de la banda,numérico,100.0,970818592.0
+05_cortes_bandas_monto.csv,Límites de las bandas de monto,valor_max,COP,Monto máximo de la banda,numérico,100.0,3193773812.0
+05_cortes_bandas_monto.csv,Límites de las bandas de monto,n_unidades,unidades,Unidades en la banda,numérico,100.0,28
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),variable,texto,Código de la variable analítica (hoja Variables),texto,100.0,EJECUCION_OBRA
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),ambito,texto,"NACIONAL, REGION o DEPARTAMENTO",texto,100.0,NACIONAL
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),nombre_ambito,texto,Nombre de la región o departamento,texto,100.0,Nacional
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),mediana_solo_terminados,días,Mediana con solo terminados (sesgada a la baja),numérico,97.6,611.0
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),km_p50,días,Mediana Kaplan-Meier (incluye obras en curso como censuradas),numérico,85.4,671.0
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),km_p80,días,P80 Kaplan-Meier,numérico,74.8,1109.0
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),km_p90,días,P90 Kaplan-Meier,numérico,64.2,1364.0
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),n_km,unidades,Unidades en Kaplan-Meier,numérico,100.0,47
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),n_censurados,unidades,Unidades en curso (censuradas),numérico,100.0,10
+06_kaplan_meier.csv,Cuantiles con censura (obras en curso),km_superv_final,proporción,Supervivencia al final de la curva (> 0: cola no observada),numérico,100.0,0.0950815711052053
+07_correlaciones.csv,Correlación inicio–ejecución,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+07_correlaciones.csv,Correlación inicio–ejecución,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+07_correlaciones.csv,Correlación inicio–ejecución,n,unidades,Número de unidades con dato,numérico,100.0,32
+07_correlaciones.csv,Correlación inicio–ejecución,spearman_inicio_vs_ejecucion,−1 a 1,Correlación de rangos entre INICIO_OBRA y EJECUCION_OBRA (para σ de la ruta),numérico,100.0,0.007341477084796
+08_calidad.csv,Cobertura y control de calidad,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+08_calidad.csv,Cobertura y control de calidad,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+08_calidad.csv,Cobertura y control de calidad,unidades,unidades,Unidades en la ventana,numérico,100.0,138
+08_calidad.csv,Cobertura y control de calidad,terminados,unidades,Unidades terminadas,numérico,100.0,128
+08_calidad.csv,Cobertura y control de calidad,con_plazo_inicial,unidades,Con plazo inicial,numérico,100.0,138
+08_calidad.csv,Cobertura y control de calidad,con_inicio_obra,unidades,Con INICIO_OBRA,numérico,100.0,37
+08_calidad.csv,Cobertura y control de calidad,con_ejecucion,unidades,Con EJECUCION_OBRA,numérico,100.0,32
+08_calidad.csv,Cobertura y control de calidad,con_finalizacion,unidades,Con FINALIZACION_OBRA,numérico,100.0,124
+08_calidad.csv,Cobertura y control de calidad,con_monto_util,unidades,Con monto útil para similitud,numérico,100.0,138
+08_calidad.csv,Cobertura y control de calidad,con_ejecucion_neta,unidades,Con ejecución neta,numérico,100.0,32
+08_calidad.csv,Cobertura y control de calidad,con_finalizacion_neta,unidades,Con finalización neta,numérico,100.0,123
+08_calidad.csv,Cobertura y control de calidad,dias_susp_mediana_terminados,días,Mediana de días suspendidos (terminados),numérico,100.0,124.5
+08_calidad.csv,Cobertura y control de calidad,valor_tope_excluido,unidades,Unidades con monto tope excluido,numérico,100.0,0
+08_calidad.csv,Cobertura y control de calidad,sin_departamento,unidades,Unidades sin departamento,numérico,100.0,0
+08_calidad.csv,Cobertura y control de calidad,n_pareado,unidades,Unidades con bruta y neta (comparación pareada),numérico,100.0,123
+08_calidad.csv,Cobertura y control de calidad,fin_bruta_mediana_pareado,días,Mediana bruta en las mismas unidades que la neta,numérico,100.0,719.0
+08_calidad.csv,Cobertura y control de calidad,fin_neta_mediana_pareado,días,Mediana neta,numérico,100.0,547.0
+08_calidad.csv,Cobertura y control de calidad,pct_tiempo_suspendido_mediana,proporción,Mediana de susp_total / t_total,numérico,100.0,0.2194805194805194
+08_calidad.csv,Cobertura y control de calidad,fin_bruta_mediana_todos,días,Mediana bruta de todas las terminadas (compárese con la pareada: sesgo de selección),numérico,100.0,718.0
+09_fuente_suspension.csv,Origen del descuento de suspensiones,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+09_fuente_suspension.csv,Origen del descuento de suspensiones,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+09_fuente_suspension.csv,Origen del descuento de suspensiones,Novedades (intervalos recortados a la ventana),unidades,Terminadas con suspensión calculada desde intervalos,numérico,100.0,127
+09_fuente_suspension.csv,Origen del descuento de suspensiones,Sin registro (no se descuenta),unidades,Terminadas sin registro de novedades (neta vacía),numérico,100.0,1
+10_cohortes.csv,Resumen por año de acta de inicio,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+10_cohortes.csv,Resumen por año de acta de inicio,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+10_cohortes.csv,Resumen por año de acta de inicio,anio_inicio,año,Año del acta de inicio (cohorte),numérico,100.0,2017
+10_cohortes.csv,Resumen por año de acta de inicio,n,unidades,Número de unidades con dato,numérico,100.0,8
+10_cohortes.csv,Resumen por año de acta de inicio,pct_terminados,proporción,Proporción de terminadas en la cohorte,numérico,100.0,1.0
+10_cohortes.csv,Resumen por año de acta de inicio,mediana_fin_terminados,días,Mediana de FINALIZACION_OBRA (terminadas) en la cohorte,numérico,82.8,1631.5
+10_cohortes.csv,Resumen por año de acta de inicio,mediana_fin_neta,días,Mediana de FINALIZACION_OBRA_NETA en la cohorte,numérico,82.8,2119.0
+10_cohortes.csv,Resumen por año de acta de inicio,pct_terminados_con_registro_susp,proporción,Terminadas con neta calculable / terminadas,numérico,100.0,0.5
+10_cohortes.csv,Resumen por año de acta de inicio,mediana_plazo_inicial,días,Mediana del plazo inicial en la cohorte,numérico,94.3,349.5
+10_cohortes.csv,Resumen por año de acta de inicio,mediana_razon_fin_plazo,veces,Mediana de la razón finalización / plazo inicial,numérico,75.9,4.046207818242566
+10_cohortes.csv,Resumen por año de acta de inicio,en_ventana,0/1,1 = la unidad está en la ventana sin sesgo del detalle (entra a estadísticos y PERT),numérico,100.0,0
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,variable,texto,Código de la variable analítica (hoja Variables),texto,100.0,PLAZO_INICIAL
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,muestra,texto,ventana o historia_completa,texto,100.0,historia_completa
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,n,unidades,Número de unidades con dato,numérico,100.0,175
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,mediana,días,Percentil 50,numérico,100.0,244.0
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,p10,días,Percentil 10,numérico,100.0,92.0
+11_sensibilidad_ventana.csv,Ventana frente a historia completa,p90,días,Percentil 90,numérico,100.0,402.19999999999993
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),ambito,texto,"NACIONAL, REGION o DEPARTAMENTO",texto,100.0,NACIONAL
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),nombre_ambito,texto,Nombre de la región o departamento,texto,100.0,Nacional
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),n_pares,unidades,Unidades con plazo inicial y plazo real a la vez (base del contraste),numérico,100.0,32
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_media,días,Media del plazo inicial pactado,numérico,54.5,302.65625
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_mediana,días,Mediana del plazo inicial pactado,numérico,54.5,288.5
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_de,días,Desviación estándar del plazo inicial pactado,numérico,54.5,121.58990019999672
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_a,días,Optimista a = p10 del plazo inicial pactado,numérico,54.5,156.9
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_m,días,Más probable m del plazo inicial pactado,numérico,54.5,221.1306066536204
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_b,días,Pesimista b = p90 del plazo inicial pactado,numérico,54.5,470.6
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_te,días,Esperada te = (a + 4m + b)/6 del plazo inicial pactado,numérico,54.5,252.00373776908023
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_sigma,días,"Σ = (b − a)/2,5631 del plazo inicial pactado",numérico,54.5,122.3908548242363
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_p80,días,P80 del plazo inicial pactado,numérico,54.5,426.8
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),plazo_n,unidades,Unidades con dato del plazo inicial pactado,numérico,54.5,32.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_media,días,"Media del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,669.125
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_mediana,días,"Mediana del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,614.5
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_de,días,"Desviación estándar del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,268.8301718377656
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_a,días,"Optimista a = p10 del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,386.7
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_m,días,"Más probable m del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,595.6661643835616
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_b,días,"Pesimista b = p90 del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,969.8
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_te,días,"Esperada te = (a + 4m + b)/6 del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,623.1941095890411
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_sigma,días,"Σ = (b − a)/2,5631 del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,227.4979516991144
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_p80,días,"P80 del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,881.4
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_n,unidades,"Unidades con dato del plazo real de obra (inicio → fin de obra, calendario)",numérico,54.5,32.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_media,días,Media del plazo real de obra neto de suspensiones,numérico,54.5,538.96875
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_mediana,días,Mediana del plazo real de obra neto de suspensiones,numérico,54.5,516.5
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_de,días,Desviación estándar del plazo real de obra neto de suspensiones,numérico,54.5,215.5077252376276
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_a,días,Optimista a = p10 del plazo real de obra neto de suspensiones,numérico,54.5,349.5
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_m,días,Más probable m del plazo real de obra neto de suspensiones,numérico,54.5,450.4045401174168
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_b,días,Pesimista b = p90 del plazo real de obra neto de suspensiones,numérico,54.5,848.1000000000001
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_te,días,Esperada te = (a + 4m + b)/6 del plazo real de obra neto de suspensiones,numérico,54.5,499.8696934116113
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_sigma,días,"Σ = (b − a)/2,5631 del plazo real de obra neto de suspensiones",numérico,54.5,194.53006125395035
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_p80,días,P80 del plazo real de obra neto de suspensiones,numérico,54.5,672.8
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),real_neto_n,unidades,Unidades con dato del plazo real de obra neto de suspensiones,numérico,54.5,32.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_media,días,Media de Δ = plazo real calendario − plazo inicial,numérico,54.5,366.46875
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_mediana,días,Mediana de Δ = plazo real calendario − plazo inicial,numérico,54.5,314.5
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_de,días,Desviación estándar de Δ = plazo real calendario − plazo inicial,numérico,54.5,241.74313005216788
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_p10,días,P10 de Δ = plazo real calendario − plazo inicial,numérico,54.5,174.2
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_p90,días,P90 de Δ = plazo real calendario − plazo inicial,numérico,54.5,613.3000000000001
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_pct_excede,proporción,Proporción con Δ > 0 (plazo real calendario − plazo inicial),numérico,54.5,1.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_razon_mediana,veces,Mediana de la razón (plazo real calendario) / plazo inicial,numérico,54.5,2.095170261836929
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_media,días,Media de Δ = plazo real neto − plazo inicial,numérico,54.5,236.3125
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_mediana,días,Mediana de Δ = plazo real neto − plazo inicial,numérico,54.5,183.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_de,días,Desviación estándar de Δ = plazo real neto − plazo inicial,numérico,54.5,188.47425382486253
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_p10,días,P10 de Δ = plazo real neto − plazo inicial,numérico,54.5,77.7
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_p90,días,P90 de Δ = plazo real neto − plazo inicial,numérico,54.5,454.3000000000001
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_pct_excede,proporción,Proporción con Δ > 0 (plazo real neto − plazo inicial),numérico,54.5,0.9375
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_neto_razon_mediana,veces,Mediana de la razón (plazo real neto) / plazo inicial,numérico,54.5,1.776639344262295
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_tramo_neto_mediana,días,"Mediana de (acta de inicio → fin de obra, neto) − plazo inicial: mismo tramo que cubre el plazo",numérico,54.5,345.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),delta_tramo_neto_pct_excede,proporción,Proporción que excede el plazo en el mismo tramo (neto),numérico,54.5,1.0
+15_contraste_plazo_real.csv,Contraste plazo inicial vs plazo real de obra por ámbito (mismas unidades),inicio_obra_mediana,días,Mediana de acta de inicio → inicio de obra (fase previa que el plazo inicial también cubre),numérico,54.5,173.5
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,clave,texto,Clave de búsqueda nivel|variable|detalle|departamento (o |banda),texto,100.0,
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,nivel,texto,"Unidad de análisis: LLAVE, PROYECTO o CONTRATO",texto,100.0,CONTRATO
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,detalle,texto,"Detalle de intervención: Mejoramiento, Nuevo, Ampliación, Mixto (proyecto con varios), Sin detalle",texto,100.0,Ampliación
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,departamento,texto,Departamento normalizado,texto,100.0,AMAZONAS
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,region,texto,Región FFIE (moda de las llaves),texto,100.0,Centro Sur
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,n_pares_departamento,unidades,Pares del departamento en la ventana,numérico,100.0,0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,ambito_usado,texto,"Ámbito del que sale el PERT: DEPARTAMENTO, REGION, NACIONAL o CONTRATO-… (sustituto)",texto,100.0,NACIONAL
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,nombre_ambito,texto,Nombre de la región o departamento,texto,100.0,Nacional
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,n_pares,unidades,Unidades con plazo inicial y plazo real a la vez (base del contraste),numérico,100.0,32.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_media,días,Media del plazo inicial pactado,numérico,100.0,302.65625
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_mediana,días,Mediana del plazo inicial pactado,numérico,100.0,288.5
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_de,días,Desviación estándar del plazo inicial pactado,numérico,100.0,121.58990019999672
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_a,días,Optimista a = p10 del plazo inicial pactado,numérico,100.0,156.9
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_m,días,Más probable m del plazo inicial pactado,numérico,100.0,221.1306066536204
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_b,días,Pesimista b = p90 del plazo inicial pactado,numérico,100.0,470.6
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_te,días,Esperada te = (a + 4m + b)/6 del plazo inicial pactado,numérico,100.0,252.00373776908023
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_sigma,días,"Σ = (b − a)/2,5631 del plazo inicial pactado",numérico,100.0,122.3908548242363
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_p80,días,P80 del plazo inicial pactado,numérico,100.0,426.8
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,plazo_n,unidades,Unidades con dato del plazo inicial pactado,numérico,100.0,32.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_media,días,"Media del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,669.125
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_mediana,días,"Mediana del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,614.5
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_de,días,"Desviación estándar del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,268.8301718377656
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_a,días,"Optimista a = p10 del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,386.7
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_m,días,"Más probable m del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,595.6661643835616
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_b,días,"Pesimista b = p90 del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,969.8
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_te,días,"Esperada te = (a + 4m + b)/6 del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,623.1941095890411
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_sigma,días,"Σ = (b − a)/2,5631 del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,227.4979516991144
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_p80,días,"P80 del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,881.4
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_n,unidades,"Unidades con dato del plazo real de obra (inicio → fin de obra, calendario)",numérico,100.0,32.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_media,días,Media del plazo real de obra neto de suspensiones,numérico,100.0,538.96875
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_mediana,días,Mediana del plazo real de obra neto de suspensiones,numérico,100.0,516.5
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_de,días,Desviación estándar del plazo real de obra neto de suspensiones,numérico,100.0,215.5077252376276
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_a,días,Optimista a = p10 del plazo real de obra neto de suspensiones,numérico,100.0,349.5
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_m,días,Más probable m del plazo real de obra neto de suspensiones,numérico,100.0,450.4045401174168
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_b,días,Pesimista b = p90 del plazo real de obra neto de suspensiones,numérico,100.0,848.1000000000001
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_te,días,Esperada te = (a + 4m + b)/6 del plazo real de obra neto de suspensiones,numérico,100.0,499.8696934116113
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_sigma,días,"Σ = (b − a)/2,5631 del plazo real de obra neto de suspensiones",numérico,100.0,194.53006125395035
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_p80,días,P80 del plazo real de obra neto de suspensiones,numérico,100.0,672.8
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,real_neto_n,unidades,Unidades con dato del plazo real de obra neto de suspensiones,numérico,100.0,32.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_media,días,Media de Δ = plazo real calendario − plazo inicial,numérico,100.0,366.46875
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_mediana,días,Mediana de Δ = plazo real calendario − plazo inicial,numérico,100.0,314.5
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_de,días,Desviación estándar de Δ = plazo real calendario − plazo inicial,numérico,100.0,241.74313005216788
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_p10,días,P10 de Δ = plazo real calendario − plazo inicial,numérico,100.0,174.2
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_p90,días,P90 de Δ = plazo real calendario − plazo inicial,numérico,100.0,613.3000000000001
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_pct_excede,proporción,Proporción con Δ > 0 (plazo real calendario − plazo inicial),numérico,100.0,1.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_razon_mediana,veces,Mediana de la razón (plazo real calendario) / plazo inicial,numérico,100.0,2.095170261836929
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_media,días,Media de Δ = plazo real neto − plazo inicial,numérico,100.0,236.3125
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_mediana,días,Mediana de Δ = plazo real neto − plazo inicial,numérico,100.0,183.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_de,días,Desviación estándar de Δ = plazo real neto − plazo inicial,numérico,100.0,188.47425382486253
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_p10,días,P10 de Δ = plazo real neto − plazo inicial,numérico,100.0,77.7
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_p90,días,P90 de Δ = plazo real neto − plazo inicial,numérico,100.0,454.3000000000001
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_pct_excede,proporción,Proporción con Δ > 0 (plazo real neto − plazo inicial),numérico,100.0,0.9375
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_neto_razon_mediana,veces,Mediana de la razón (plazo real neto) / plazo inicial,numérico,100.0,1.776639344262295
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_tramo_neto_mediana,días,"Mediana de (acta de inicio → fin de obra, neto) − plazo inicial: mismo tramo que cubre el plazo",numérico,100.0,345.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,delta_tramo_neto_pct_excede,proporción,Proporción que excede el plazo en el mismo tramo (neto),numérico,100.0,1.0
+16_contraste_asignado.csv,Contraste plazo inicial vs plazo real por categoría (detalle × departamento) con respaldo,inicio_obra_mediana,días,Mediana de acta de inicio → inicio de obra (fase previa que el plazo inicial también cubre),numérico,100.0,173.5
