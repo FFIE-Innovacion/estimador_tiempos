@@ -18,7 +18,14 @@ Abre directamente con doble clic en `index.html` (no requiere servidor).
 Desde Anaconda Prompt, en la carpeta `F8_Panel_Consolidado_KPI`, después de correr el pipeline F8:
 
 ```
+actualizar_tablero_pert.bat
+```
+
+que ejecuta en orden:
+
+```
 python analisis\pert_tiempos.py
+python analisis\pert_contraste.py
 python analisis\pert_excel.py
 python analisis\pert_diccionario.py
 python analisis\pert_dashboard.py
@@ -28,7 +35,9 @@ python analisis\pert_dashboard.py
 
 1. Cree un repositorio (recomendado: **privado** de la organización FFIE) y suba el contenido de esta carpeta (`index.html`, `datos.js`, `descargas/`, `.nojekyll`, `README.md`).
 2. En el repositorio: Settings → Pages → Source: *Deploy from a branch* → rama `main`, carpeta `/ (root)`.
-3. Con plan GitHub Enterprise Cloud puede restringir la visibilidad del sitio a miembros de la organización (Pages → Visibility: Private). En planes gratuitos, el sitio de Pages es público aunque el repositorio sea privado.
+3. Visibilidad: con GitHub Free, Pages solo funciona con repositorios públicos; con Pro o Team se puede publicar desde un repositorio privado, pero el sitio es público; con Enterprise Cloud se puede restringir el sitio a miembros de la organización (Pages → Visibility: Private).
+
+Paso a paso completo (navegador, GitHub Desktop o git; actualización por corte; verificación y problemas frecuentes): `MANUAL_PUBLICACION.md`.
 
 ## Gobierno de datos
 
