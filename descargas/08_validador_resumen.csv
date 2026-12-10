@@ -1,0 +1,36 @@
+﻿codigo,severidad,regla,hallazgos
+F01,INFO,Registros financieros excluidos del cruce,1
+F03,INFO,Id de referencia con varios registros (varias DDP): se suman,1
+F04,ADVERTENCIA,Varios registros con valor para el mismo id y tipo (posible doble registro),95
+F05,INFO,Cada registro financiero cruzó con una sola fila de la base,1
+F06,INFO,"Filas de la base con varios id de referencia (p. ej. LLAVE y LLAVE-1, LLAVE-2)",1
+F07,INFO,Conservación del monto en el cruce,1
+F08,INFO,Registros financieros cuyo contrato no está en las calculadoras,1
+F09,ADVERTENCIA,Contrato presente en la base pero la llave del registro financiero no está en la base,269
+F09,ADVERTENCIA,Llave vinculada en el financiero a un contrato distinto del que registra la base (reasignación o desactualización),316
+F10,ADVERTENCIA,Contratos de interventoria sin registros en la información financiera,1
+F10,ADVERTENCIA,Contratos de obra sin registros en la información financiera,1
+F11,INFO,Monto del contrato mayor que lo asignado a sus llaves en la base,1
+F12,ADVERTENCIA,Contratos aptos para PERT con monto comprometido igual a cero,1
+F13,ADVERTENCIA,Cruce de interventoría ambiguo (varias interventorías u obras en la misma ficha y llave): no se asigna monto,31
+V01,ADVERTENCIA,Llave MEN repetida en la pestaña Consulta,3
+V02,ADVERTENCIA,Contrato repetido en varias fichas,35
+V02,INFO,Contrato repetido en varias fichas,20
+V03,INFO,Unicidad de registros,1
+V05,ADVERTENCIA,Llave de la ficha no existe en Consulta,1
+V05,ADVERTENCIA,Registros sin código DANE de municipio,1
+V06,ADVERTENCIA,Bloque sin número de contrato,572
+V08,ADVERTENCIA,Duración ≠ Hasta − Desde + 1,15
+V09,ADVERTENCIA,Suspensiones solapadas,25
+V10,ADVERTENCIA,Neto ≠ plazo inicial + prórrogas,237
+V11,ADVERTENCIA,Diferencia con el total que calcula la ficha,52
+V12,ADVERTENCIA,Diferencia con la pestaña Resumen,167
+V12,ADVERTENCIA,Diferencia con la pestaña Resumen (mejoramientos),22
+V13,INFO,Código de novedad no clasificado,42
+V14,ADVERTENCIA,El último registro de terminación no es el mayor,21
+V15,INFO,Contrato en curso a la fecha de corte (EN CURSO PROYECTADO),300
+V16,ADVERTENCIA,Contrato de obra sin fecha de inicio o plazo inicial,21
+V17,ADVERTENCIA,Contratos sin llave MEN asignada,3
+V18,INFO,Número de llaves distinto al No. de sedes del Resumen,29
+V19,ADVERTENCIA,Fecha final vencida sin etapa de cierre (CERRADO SIN CONFIRMAR),149
+V20,INFO,Departamentos estandarizados,1

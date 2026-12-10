@@ -1,0 +1,10 @@
+﻿variable,definicion,unidad
+plazo_inicial_dias,terminación inicial − inicio + 1,días
+plazo_real_bruto_dias,última terminación − inicio + 1 (real con suspensiones),días
+dias_suspendidos,"Σ duración de S, Sx, PS, PxS, PxSx",días
+plazo_real_neto_dias,real con suspensiones − días suspendidos (real sin suspensiones),días
+prorrogas_dias,Σ días de otrosíes de prórroga (Ox),días
+estado_corte,TERMINADO / CERRADO SIN CONFIRMAR / EN CURSO PROYECTADO / SIN FECHA,texto
+region_natural,"Andina, Pacífica, Caribe, Orinoquía, Amazonía, Insular",texto
+monto_total_comprometido_contrato,TOTAL COMPROMETIDO del contrato (Información Financiera),COP corrientes
+apto_pert,1 = entra a la estimación,0/1
