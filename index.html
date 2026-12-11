@@ -76,6 +76,19 @@ details.guia summary{cursor:pointer;font-weight:600}
 footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;margin:0 auto}
 .dl a{display:block;padding:6px 0;color:var(--s-bruta)}
 @media print{header button,nav,.btns,#tip,#pop,footer,.ib,details.guia{display:none!important} section.tab{display:none!important} #tab-calc{display:block!important} body{background:#fff} .card{break-inside:avoid}}
+
+/* ---------- presentación guiada ---------- */
+#tour-spot{position:fixed;z-index:40;border-radius:10px;box-shadow:0 0 0 3px #00b894,0 0 0 9999px rgba(10,20,30,.55);pointer-events:none;transition:all .45s ease;display:none}
+#tour-cap{position:fixed;z-index:41;left:50%;transform:translateX(-50%);width:min(760px,94vw);background:var(--surface);color:var(--ink);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px 18px 10px;display:none;border-top:5px solid #00b894}
+#tour-cap .tt{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+#tour-cap h3{margin:2px 0 6px;font-size:18px}
+#tour-cap p{margin:0 0 10px;font-size:15px;line-height:1.5}
+#tour-cap .ctl{display:flex;align-items:center;gap:8px;border-top:1px solid var(--grid);padding-top:8px}
+#tour-cap .ctl button{font:inherit;font-size:13px;background:transparent;color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:3px 10px;cursor:pointer}
+#tour-cap .bar{flex:1;height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+#tour-cap .bar i{display:block;height:100%;width:0;background:#00b894}
+#tour-cap .tm{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+@media print{#tour-spot,#tour-cap,#b-tour{display:none!important}}
 </style>
 </head>
 <body>
@@ -83,6 +96,7 @@ footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;
   <div><h1>SIEP-IA · Estimador de tiempos de obra (PERT)</h1><div class="sub">Analítica de Datos para la Dirección de Estructuración</div></div>
   <div class="sp"></div>
   <div class="sub" id="corte"></div>
+  <button id="b-tour" title="Recorrido guiado automático por el tablero (menos de 3 minutos)">▶ Presentación (3 min)</button>
   <button id="tema" title="Cambiar tema">Tema</button>
 </header>
 <nav role="tablist">
@@ -237,6 +251,10 @@ footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;
 <footer id="pie"></footer>
 <div id="tip" role="tooltip"></div>
 <div id="pop" role="dialog" aria-modal="false"></div>
+<div id="tour-spot"></div>
+<div id="tour-cap" role="dialog" aria-live="polite"><div class="tt" id="tour-n"></div><h3 id="tour-h"></h3><p id="tour-p"></p>
+  <div class="ctl"><button id="tour-prev" title="Paso anterior">◀</button><button id="tour-play" title="Pausa / continuar">❚❚</button><button id="tour-next" title="Paso siguiente">▶</button>
+  <div class="bar"><i id="tour-bar"></i></div><span class="tm" id="tour-tm"></span><button id="tour-x" title="Cerrar la presentación">Cerrar</button></div></div>
 <script src="datos.js"></script>
 <script>
 "use strict";
@@ -841,6 +859,77 @@ $("#pie").innerHTML = `SIEP-IA · FFIE · base maestra versión ${esc(D.meta.ver
 function renderTodo() { render(); renderBase(); if ($("#tab-amb").classList.contains("on")) renderAmb(); }
 (() => { const c0 = caso(); const r = recomendar(c0.st.neto, "tipica"); $("#w-pre").value = r.k; setPesos(PRESETS[r.k][1]); })();
 renderTodo();
+
+/* ---------------- presentación guiada (≤ 3 minutos) ---------------- */
+(() => {
+  const vel = Math.max(1, +(new URLSearchParams(location.search).get("vel") || 1));   // vel=10 solo para pruebas
+  const tab = t => $(`nav button[data-tab="${t}"]`).click();
+  const set = (sel, v, ev = "change") => { const el = $(sel); if (!el) return; el.value = v; el.dispatchEvent(new Event(ev, {bubbles: true})); };
+  const caso = () => { tab("calc"); set("#f-rol", "OBRA"); set("#f-uni", "llave"); set("#f-det", "Mejoramiento", "input"); set("#f-amb", "DEPARTAMENTO"); set("#f-dep", "Nariño"); };
+  const PASOS = [
+    {t: 8, sel: "header", h: "Estimador de tiempos de obra", p: "Responde tres preguntas para estructurar un proyecto: ¿cuánto suele durar una obra parecida?, ¿qué tan probable es que quepa en el plazo que voy a pactar? y ¿qué reserva debo prever?", go: () => { tab("calc"); scrollTo({top: 0}); }},
+    {t: 12, sel: "#tres", h: "Tres medidas de tiempo", p: "Plazo inicial (lo pactado), real con suspensiones (el calendario completo) y real sin suspensiones o neto (los días que la obra realmente trabajó). El neto es la base de la probabilidad. Todo sale de la base maestra: contratos terminados al corte, sin terminaciones anticipadas."},
+    {t: 12, sel: ".card:has(#f-rol)", h: "1. Describa su caso", p: "Escoja el tipo de contrato, el detalle de intervención y el ámbito. Con eso el tablero arma la clase de referencia: las obras terminadas parecidas a la suya. Ejemplo: obra de mejoramiento en Nariño.", go: caso},
+    {t: 10, sel: ".card:has(#f-rol) .filters", h: "Fechas y plazo se calculan solos", p: "Escriba la fecha de inicio y el plazo: la fecha de terminación aparece sola (inicio + días − 1). O al revés: escriba la terminación y se calcula el plazo.", go: () => { set("#f-ini", "2027-03-01", "input"); set("#f-dias", "210", "input"); }},
+    {t: 10, sel: "#kpis", h: "2. El resultado en cinco cifras", p: "Probabilidad de cumplir el plazo, tiempo esperado (TE), reserva sugerida hasta P80, plazo inicial frente al real y días que agregan las suspensiones. Cada cifra tiene un botón (i) que explica qué es, cómo se calcula y cómo se lee."},
+    {t: 11, sel: "#ch-dens", h: "Curva de probabilidad", p: "El área sombreada, a la izquierda de su plazo, es la probabilidad de que la obra ejecute en ese tiempo o menos sin contar suspensiones. Los puntos marcan los escenarios: optimista (O), más probable (MP), TE, P80 y pesimista (P).", go: () => $("#ch-dens").scrollIntoView({block: "center"})},
+    {t: 8, sel: "#ch-hist", h: "Histograma: los datos crudos", p: "Las mismas obras contadas por tramos de días. Las barras verdes caben en su plazo. Sirve para ver si hay pocos casos o grupos mezclados antes de decidir."},
+    {t: 11, sel: ".card:has(#w-ubi)", h: "3. Ajuste los pesos del tiempo esperado", p: "La fórmula clásica PERT pesa 1-4-1. Si su proyecto tiene riesgos (acceso difícil, licencia o predio pendientes), elija “desfavorable”: el tablero recomienda pesos conservadores y muestra el TE y la fecha con cada combinación.", go: () => set("#w-ubi", "desfavorable")},
+    {t: 10, sel: ".card:has(#t-esc)", h: "Tabla de escenarios", p: "O, MP, P, TE, σ y P80 para las tres medidas. La distancia entre plazo inicial y real neto son las prórrogas; entre real neto y real con suspensiones, las suspensiones."},
+    {t: 10, sel: ".card:has(#t-fechas)", h: "Fechas de terminación", p: "Cada escenario convertido en fecha: ejecución neta para el cronograma de obra, y calendario con suspensiones para comprometer fechas ante terceros."},
+    {t: 9, sel: ".card:has(#ch-monto)", h: "Obras de monto parecido", p: "Las 25 obras del mismo tipo con monto más cercano al suyo. Si tardan más que toda la clase, su proyecto probablemente también."},
+    {t: 12, sel: "#avisos", h: "Departamentos con poca información", p: "Bolívar tiene muchas llaves pero pocos contratos distintos. El tablero muestra sus cifras como referencia y recomienda usar la región natural Caribe, con un botón para cambiar en un clic.", go: () => { set("#f-dep", "Bolívar"); setTimeout(() => $(".card:has(#f-rol)").scrollIntoView({block: "start"}), 60); }},
+    {t: 11, tb: "amb", sel: "#ch-amb", h: "4. Compare ámbitos", p: "Nacional frente a cada región natural: la línea va de O a P, el círculo es el más probable y el rombo el TE. En gris, los ámbitos con menos de 15 contratos.", go: () => { set("#f-dep", "Nariño"); tab("amb"); scrollTo({top: 0}); }},
+    {t: 9, tb: "amb", sel: "#ch-amb", h: "…y departamentos", p: "La misma vista por departamento, para ver dónde las obras tardan más y dónde la información todavía no alcanza.", go: () => set("#a-niv", "DEP", "input")},
+    {t: 8, tb: "gui", sel: "#guia", h: "Guía e interpretación", p: "Cómo leer cada cifra, con ejemplos sencillos y los límites de la estimación.", go: () => { set("#a-niv", "REG", "input"); tab("gui"); scrollTo({top: 0}); }},
+    {t: 8, tb: "bas", sel: "#base", h: "Base maestra", p: "De dónde salen los datos: fuentes, reglas, el paso de la pestaña llaves a la base de cálculo, la suficiencia por departamento y el resultado del validador.", go: () => { tab("bas"); scrollTo({top: 0}); }},
+    {t: 8, sel: ".card:has(#b-informe)", h: "5. Lleve el resultado a su decisión", p: "Descargue el informe con el caso, las gráficas, los escenarios y la interpretación, o las tablas de escenarios en CSV.", go: () => { tab("calc"); setTimeout(() => $("#b-informe").scrollIntoView({block: "center"}), 60); }},
+    {t: 7, sel: "header", h: "Listo para usar", p: "Los datos se actualizan cada vez que se corre la carpeta portable con las calculadoras nuevas. Pruebe su propio caso: cambie el detalle, el departamento o el plazo.", go: () => scrollTo({top: 0})}
+  ];
+  const TOTAL = PASOS.reduce((a, p) => a + p.t, 0);   // 174 s: menos de 3 minutos
+  const spot = $("#tour-spot"), cap = $("#tour-cap");
+  let i = -1, t0 = 0, trans = 0, pausa = false, activo = false, raf = 0, timer = 0;
+  const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const antes = k => PASOS.slice(0, k).reduce((a, p) => a + p.t, 0);
+  function posicion() {
+    if (!activo) return;
+    const p = PASOS[i], el = p && $(p.sel);
+    if (el) { const r = el.getBoundingClientRect(), m = 8;
+      const top = Math.max(4, r.top - m), h = Math.min(innerHeight - 8, r.bottom + m) - top;
+      Object.assign(spot.style, {display: "block", left: Math.max(4, r.left - m) + "px", top: top + "px", width: Math.min(innerWidth - 8, r.width + 2 * m) + "px", height: Math.max(20, h) + "px"});
+      const abajo = r.height > innerHeight * 0.7 || r.top + r.height / 2 < innerHeight * 0.55;
+      cap.style.top = abajo ? "auto" : "16px"; cap.style.bottom = abajo ? "16px" : "auto";
+    } else spot.style.display = "none";
+    const trans_ = pausa ? trans : trans + (performance.now() - t0) / 1000 * vel, total = antes(i) + Math.min(trans_, p.t);
+    $("#tour-bar").style.width = (100 * total / TOTAL) + "%";
+    $("#tour-tm").textContent = `${mmss(total)} / ${mmss(TOTAL)}`;
+    raf = requestAnimationFrame(posicion);
+  }
+  function ir(k) {
+    clearTimeout(timer);
+    if (k < 0) k = 0;
+    if (k >= PASOS.length) return cerrar();
+    i = k; trans = 0; pop.style.display = "none";
+    const p = PASOS[i];
+    if (!$("#tab-" + (p.tb || "calc")).classList.contains("on")) { tab(p.tb || "calc"); scrollTo({top: 0}); }
+    try { p.go && p.go(); } catch (e) { console.warn(e); }
+    setTimeout(() => { const el = $(p.sel); if (el && !p.go?.toString().includes("scroll")) el.scrollIntoView({behavior: "smooth", block: el.offsetHeight > innerHeight * 0.7 ? "start" : "center"}); }, 80);
+    $("#tour-n").textContent = `Paso ${i + 1} de ${PASOS.length}`; $("#tour-h").textContent = p.h; $("#tour-p").textContent = p.p;
+    t0 = performance.now(); if (!pausa) programar();
+  }
+  function programar() { clearTimeout(timer); timer = setTimeout(() => ir(i + 1), Math.max(0, (PASOS[i].t - trans) * 1000 / vel)); }
+  function iniciar() { activo = true; pausa = false; $("#tour-play").textContent = "❚❚"; cap.style.display = "block"; cancelAnimationFrame(raf); ir(0); posicion(); }
+  function cerrar() { activo = false; clearTimeout(timer); cancelAnimationFrame(raf); spot.style.display = "none"; cap.style.display = "none"; }
+  $("#b-tour").onclick = iniciar;
+  $("#tour-x").onclick = cerrar;
+  $("#tour-next").onclick = () => ir(i + 1);
+  $("#tour-prev").onclick = () => ir(i - 1);
+  $("#tour-play").onclick = () => { if (pausa) { pausa = false; t0 = performance.now(); programar(); $("#tour-play").textContent = "❚❚"; }
+    else { pausa = true; trans += (performance.now() - t0) / 1000 * vel; clearTimeout(timer); $("#tour-play").textContent = "▶ seguir"; } };
+  document.addEventListener("keydown", e => { if (!activo) return; if (e.key === "Escape") cerrar(); if (e.key === "ArrowRight") ir(i + 1); if (e.key === "ArrowLeft") ir(i - 1); if (e.key === " ") { e.preventDefault(); $("#tour-play").click(); } });
+  window.SIEP_TOUR = {total: TOTAL, pasos: PASOS.length, ir, iniciar, cerrar};
+  if (new URLSearchParams(location.search).has("demo")) setTimeout(iniciar, 600);
+})();
 </script>
 </body>
 </html>
