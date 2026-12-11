@@ -1,0 +1,35 @@
+﻿departamento,region_natural,filas_obra,contratos_obra,contratos_todos_roles,filas_todos_roles,suficiencia_obra
+Amazonas,Amazonía,6,4,5,8,insuficiente: usar la región natural
+Antioquia,Andina,176,63,89,293,estimación propia (≥ 15 contratos)
+Arauca,Orinoquía,30,8,13,51,insuficiente: usar la región natural
+Atlántico,Caribe,42,7,12,76,insuficiente: usar la región natural
+Bogotá D.C.,Andina,8,7,9,10,insuficiente: usar la región natural
+Bolívar,Caribe,75,10,19,149,insuficiente: usar la región natural
+Boyacá,Andina,119,34,60,211,estimación propia (≥ 15 contratos)
+Caldas,Andina,44,26,36,66,estimación propia (≥ 15 contratos)
+Caquetá,Amazonía,51,10,20,102,insuficiente: usar la región natural
+Casanare,Orinoquía,32,6,9,58,insuficiente: usar la región natural
+Cauca,Pacífica,122,32,46,208,estimación propia (≥ 15 contratos)
+Cesar,Caribe,50,8,16,100,insuficiente: usar la región natural
+Chocó,Pacífica,63,25,49,128,estimación propia (≥ 15 contratos)
+Cundinamarca,Andina,86,16,29,168,estimación propia (≥ 15 contratos)
+Córdoba,Caribe,72,14,23,137,insuficiente: usar la región natural
+Guainía,Amazonía,3,2,2,3,insuficiente: usar la región natural
+Guaviare,Amazonía,30,7,13,59,insuficiente: usar la región natural
+Huila,Andina,98,20,41,197,estimación propia (≥ 15 contratos)
+La Guajira,Caribe,22,5,8,32,insuficiente: usar la región natural
+Magdalena,Caribe,30,9,14,54,insuficiente: usar la región natural
+Meta,Orinoquía,71,14,26,134,insuficiente: usar la región natural
+Nariño,Pacífica,129,34,52,242,estimación propia (≥ 15 contratos)
+Norte de Santander,Andina,88,15,27,169,estimación propia (≥ 15 contratos)
+Putumayo,Amazonía,41,5,10,82,insuficiente: usar la región natural
+Quindío,Andina,28,14,16,44,insuficiente: usar la región natural
+Risaralda,Andina,15,8,12,26,insuficiente: usar la región natural
+San Andrés y Providencia,Insular,8,4,6,13,insuficiente: usar la región natural
+Santander,Andina,142,36,61,265,estimación propia (≥ 15 contratos)
+Sucre,Caribe,63,10,19,125,insuficiente: usar la región natural
+Tolima,Andina,62,16,27,119,estimación propia (≥ 15 contratos)
+Valle del Cauca,Pacífica,146,57,85,239,estimación propia (≥ 15 contratos)
+Vaupés,Amazonía,35,5,10,70,insuficiente: usar la región natural
+Vichada,Orinoquía,23,4,8,46,insuficiente: usar la región natural
+Sin departamento,Sin región,2,2,2,2,insuficiente: usar la región natural
