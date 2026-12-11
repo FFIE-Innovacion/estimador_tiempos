@@ -103,13 +103,15 @@ footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;
 
   <div class="card">
     <h2>Datos del caso <button class="ib" data-info="caso">i</button></h2>
-    <p class="hint">Escoja el tipo de intervención y dónde se ubica el proyecto. Las fechas y el plazo se calculan entre sí con conteo inclusivo: <b>días = terminación − inicio + 1</b> y <b>terminación = inicio + días − 1</b>.</p>
+    <p class="hint">Escoja el tipo de contrato, el tipo de intervención y dónde se ubica el proyecto. Las fechas y el plazo se calculan entre sí con conteo inclusivo: <b>días = terminación − inicio + 1</b> y <b>terminación = inicio + días − 1</b>.</p>
     <div class="filters">
+      <label>Tipo de contrato (rol)<select id="f-rol"></select></label>
       <label>Detalle de intervención<select id="f-det"></select></label>
       <label>Ámbito de la estimación<select id="f-amb"><option value="REGION">Región natural</option><option value="NACIONAL">Nacional</option></select></label>
       <label>Región natural<select id="f-reg"></select></label>
       <label>Departamento (ubica la región)<select id="f-dep"></select></label>
-      <label>Monto de obra (COP, opcional)<input id="f-valor" type="number" step="10000000" min="0" value="1200000000"></label>
+      <label>Unidad de conteo<select id="f-uni"><option value="llave">Llave (cada sede cuenta)</option><option value="contrato">Contrato (cada contrato una vez)</option></select></label>
+      <label><span id="lbl-valor">Monto de la llave (COP, opcional)</span><input id="f-valor" type="number" step="10000000" min="0" value="1200000000"></label>
       <label>Fecha de inicio (acta de inicio)<input id="f-ini" type="date" value="2027-03-01"></label>
       <label>Plazo programado (días)<input id="f-dias" type="number" min="1" step="1" value="210"></label>
       <label>Fecha de terminación programada<input id="f-fin" type="date"></label>
@@ -120,18 +122,31 @@ footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;
   <div class="kpis" id="kpis"></div>
 
   <div class="card" style="margin-top:16px">
-    <h2>Distribución de los días netos: ejecución real de la obra sin suspensiones <button class="ib" data-info="densidad">i</button></h2>
+    <h2>Curva de probabilidad (densidad) de los días netos <button class="ib" data-info="densidad">i</button></h2>
     <p class="hint" id="dens-hint"></p>
     <div class="legend">
-      <span><i style="background:var(--s-neta);opacity:.35"></i>Histograma (contratos terminados)</span>
-      <span><i class="ln" style="background:var(--s-neta)"></i>Densidad</span>
-      <span><i style="background:var(--s-neta);opacity:.18"></i>Área = probabilidad de cumplir</span>
+      <span><i class="ln" style="background:var(--s-neta)"></i>Densidad de la clase</span>
+      <span><i style="background:var(--s-neta);opacity:.22"></i>Área = probabilidad de cumplir su plazo</span>
       <span><i class="dash"></i>Su plazo programado</span>
-      <label><input type="checkbox" id="c-nac" checked> Comparar con nacional</label>
+      <span><i class="ln" style="background:var(--ink)"></i>TE</span>
+      <label><input type="checkbox" id="c-nac"> Comparar con nacional</label>
       <label><input type="checkbox" id="c-otras"> Ver plazo inicial y real con suspensiones</label>
     </div>
     <div id="ch-dens"></div>
     <div class="infobox" id="dens-txt"></div>
+  </div>
+
+  <div class="card">
+    <h2>Histograma de los días netos: cuántos casos hay en cada tramo <button class="ib" data-info="histograma">i</button></h2>
+    <p class="hint" id="hist-hint"></p>
+    <div class="legend">
+      <span><i style="background:var(--s-neta)"></i>Tramos que caben en su plazo</span>
+      <span><i style="background:var(--neutral)"></i>Tramos que lo superan</span>
+      <span><i class="dash"></i>Su plazo programado</span>
+      <label>Ancho del tramo <select id="h-bin" style="font:inherit;padding:2px 4px"><option value="15">15 días</option><option value="30" selected>30 días</option><option value="60">60 días</option><option value="90">90 días</option></select></label>
+    </div>
+    <div id="ch-hist"></div>
+    <div class="infobox" id="hist-txt"></div>
   </div>
 
   <div class="card">
@@ -188,8 +203,9 @@ footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;
 <section class="tab" id="tab-amb">
   <div class="card">
     <h2>Comportamiento por ámbito: nacional y regiones naturales <button class="ib" data-info="ambitos">i</button></h2>
-    <p class="hint">Escoja el detalle y la medida. La línea va de O (P10) a P (P90); el círculo es MP, el rombo es TE con los pesos del caso y la marca corta es P80. La línea punteada es su plazo programado. Las regiones con menos de 15 contratos se muestran en gris: el tablero usa el valor nacional para ellas.</p>
+    <p class="hint">Escoja el detalle y la medida. La línea va de O (P10) a P (P90); el círculo es MP, el rombo es TE con los pesos del caso y la marca corta es P80. La línea punteada es su plazo programado. Las regiones con menos de 15 contratos distintos se muestran en gris: el tablero usa el valor nacional para ellas.</p>
     <div class="filters">
+      <label>Tipo de contrato (rol)<select id="a-rol"></select></label>
       <label>Detalle de intervención<select id="a-det"></select></label>
       <label>Medida<select id="a-var"></select></label>
     </div>
@@ -224,7 +240,8 @@ footer{color:var(--ink2);font-size:12px;padding:16px 24px 32px;max-width:1400px;
 "use strict";
 const D = window.SIEP, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const VARS = ["plazo", "bruto", "neto"];
-const COL = {plazo: 2, bruto: 3, neto: 4};
+const I = {rol: 0, cat: 1, reg: 2, plazo: 3, bruto: 4, neto: 5, susp: 6, ml: 7, mc: 8, anio: 9, id: 10};
+const COL = {plazo: 3, bruto: 4, neto: 5};
 const NOMBRE = {plazo: "Plazo inicial del contrato", bruto: "Ejecución real con suspensiones (calendario)", neto: "Ejecución real sin suspensiones (neta)"};
 const CORTO = {plazo: "Plazo inicial", bruto: "Real con suspensiones", neto: "Real sin suspensiones"};
 const CVAR = {plazo: "--s-plazo", bruto: "--s-bruta", neto: "--s-neta"};
@@ -270,18 +287,30 @@ const kdeCDF = (st, x) => { let F = 0; for (const v of st.s) F += Phi((x - v) / 
 const ecdf = (st, x) => { let c = 0; for (const v of st.s) if (v <= x) c++; return c / st.s.length; };
 
 /* ---------------- datos ---------------- */
-const CATS = D.cats, REGS = D.regiones;
-const filas = (cat, reg) => D.r.filter(r => CATS[r[0]] === cat && (reg === "Nacional" || D.regiones_all[r[1]] === reg));
-const CACHE = {};
-function clase(cat, reg, v) { const k = cat + "|" + reg + "|" + v; if (!CACHE[k]) CACHE[k] = stats(filas(cat, reg).map(r => r[COL[v]])); return CACHE[k]; }
-function ambitoUsado(cat, amb, reg) {   // región natural si n ≥ 15; si no, nacional
-  if (amb === "NACIONAL") return {nombre: "Nacional", motivo: "elegido"};
-  const n = clase(cat, reg, "neto").n;
-  return n >= N_MIN ? {nombre: reg, motivo: "propio"} : {nombre: "Nacional", motivo: `la región ${reg} tiene ${n} contratos (< ${N_MIN})`};
+const CATS = D.cats, REGS = D.regiones, ROLES = D.roles;
+const ROL_TXT = {OBRA: "Obra", INTERVENTORIA: "Interventoría", SUPERVISION: "Supervisión", CONSULTORIA: "Consultoría", OTRO: "Otro"};
+const rolTxt = r => ROL_TXT[r] || r;
+function filas(rol, cat, reg, uni) {   // filas llave × contrato de la clase; con unidad "contrato" cada contrato una sola vez
+  let f = D.r.filter(r => ROLES[r[I.rol]] === rol && CATS[r[I.cat]] === cat && (reg === "Nacional" || D.regiones_all[r[I.reg]] === reg));
+  if (uni === "contrato") { const vis = new Set(); f = f.filter(r => vis.has(r[I.id]) ? false : (vis.add(r[I.id]), true)); }
+  return f;
 }
+const CACHE = {};
+function clase(rol, cat, reg, v, uni) {
+  const k = [rol, cat, reg, v, uni].join("|");
+  if (!CACHE[k]) { const f = filas(rol, cat, reg, uni).filter(r => r[COL[v]] !== null); const st = stats(f.map(r => r[COL[v]])); st.nc = new Set(f.map(r => r[I.id])).size; CACHE[k] = st; }
+  return CACHE[k];
+}
+const suficiente = st => st.n >= N_MIN && st.nc >= N_MIN;
+function ambitoUsado(rol, cat, amb, reg, uni) {   // región natural si tiene ≥ 15 contratos distintos; si no, nacional
+  if (amb === "NACIONAL") return {nombre: "Nacional", motivo: "elegido"};
+  const s = clase(rol, cat, reg, "neto", uni);
+  return suficiente(s) ? {nombre: reg, motivo: "propio"} : {nombre: "Nacional", motivo: `la región ${reg} tiene ${s.nc} contratos distintos (${s.n} ${uni === "llave" ? "llaves" : "contratos"}) y se exigen ${N_MIN}`};
+}
+const UN = uni => uni === "contrato" ? "contratos" : "llaves";
 
 /* ---------------- UI básica ---------------- */
-$("#corte").textContent = `Base maestra con corte ${D.meta.corte} · ${D.meta.n_aptos} contratos de obra terminados`;
+$("#corte").textContent = `Base maestra ${D.meta.version} con corte ${D.meta.corte} · base PERT por llave: ${fmt(D.meta.n_filas)} llaves × contrato de ${fmt(D.meta.n_contratos)} contratos terminados`;
 $("#tema").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark"; renderTodo(); };
 $$("nav button").forEach(b => b.onclick = () => {
   $$("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
@@ -318,7 +347,10 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") { pop.style.display = "none"; $$(".ib").forEach(x => x.setAttribute("aria-expanded", "false")); } });
 
 /* ---------------- caso ---------------- */
-fill("#f-det", CATS.filter(c => D.r.some(r => CATS[r[0]] === c)));
+const catsDe = rol => CATS.filter(c => D.r.some(r => ROLES[r[I.rol]] === rol && CATS[r[I.cat]] === c));
+fill("#f-rol", ROLES, ROLES.map(r => `${rolTxt(r)} · ${new Set(D.r.filter(x => ROLES[x[I.rol]] === r).map(x => x[I.id])).size} contratos`));
+$("#f-rol").value = ROLES.includes("OBRA") ? "OBRA" : ROLES[0];
+fill("#f-det", catsDe($("#f-rol").value));
 fill("#f-reg", REGS);
 fill("#f-dep", [""].concat(D.deptos.map(d => d[0])), ["(opcional)"].concat(D.deptos.map(d => `${d[0]} · ${d[1]}`)));
 $("#f-det").value = CATS.includes("Mejoramiento") ? "Mejoramiento" : CATS[0];
@@ -331,7 +363,9 @@ $("#f-fin").addEventListener("input", () => { const ini = toUTC($("#f-ini").valu
 $("#f-ini").addEventListener("input", () => { const ini = toUTC($("#f-ini").value), d = +$("#f-dias").value; if (ini !== null && d >= 1) $("#f-fin").value = iso(finDe(ini, d)); render(); });
 $("#f-dep").addEventListener("change", () => { const d = D.deptos.find(x => x[0] === $("#f-dep").value); if (d && REGS.includes(d[1])) { $("#f-reg").value = d[1]; $("#f-amb").value = "REGION"; } render(); });
 $("#f-reg").addEventListener("change", () => { const d = D.deptos.find(x => x[0] === $("#f-dep").value); if (d && d[1] !== $("#f-reg").value) $("#f-dep").value = ""; render(); });
-["#f-det", "#f-amb", "#f-valor"].forEach(s => $(s).addEventListener("input", render));
+["#f-det", "#f-amb", "#f-valor", "#h-bin"].forEach(s => $(s).addEventListener("input", render));
+$("#f-rol").addEventListener("change", () => { fill("#f-det", catsDe($("#f-rol").value)); render(); });
+$("#f-uni").addEventListener("change", () => { $("#lbl-valor").textContent = $("#f-uni").value === "llave" ? "Monto de la llave (COP, opcional)" : "Monto del contrato (COP, opcional)"; render(); });
 // pesos
 function setPesos(w) { $("#w-o").value = w[0]; $("#w-m").value = w[1]; $("#w-p").value = w[2]; }
 $("#w-pre").addEventListener("change", () => { const p = PRESETS[$("#w-pre").value][1]; if (p) setPesos(p); render(); });
@@ -344,10 +378,10 @@ $("#f-amb").addEventListener("change", () => { $("#f-reg").disabled = $("#f-amb"
 
 function recomendar(st, ubi) {
   const tc = te(st, [1, 4, 1]), r = {k: "clasica", por: []};
-  const cola = st.skew > 0.25, pocos = st.n < 30, disp = st.cv > 0.6;
+  const nc = st.nc ?? st.n, cola = st.skew > 0.25, pocos = nc < 30, disp = st.cv > 0.6;
   if (ubi === "favorable") { r.k = cola ? "clasica" : "optimista"; r.por.push(cola ? "su proyecto es favorable, pero la distribución tiene una cola larga hacia la derecha: no conviene quitarle peso al escenario pesimista" : "su proyecto tiene condiciones favorables: se da más peso al escenario optimista"); }
   else if (ubi === "desfavorable") { r.k = cola ? "muyconservadora" : "conservadora"; r.por.push("su proyecto tiene condiciones desfavorables: se da más peso al escenario pesimista" + (cola ? ", y como la cola derecha es larga se refuerza" : "")); }
-  else if (ubi === "incierta" || pocos) { r.k = "triangular"; r.por.push(pocos ? `la clase tiene solo ${st.n} contratos: el valor más probable es poco estable y conviene repartir el peso por igual` : "la información del proyecto es escasa: se reparte el peso por igual entre los tres escenarios"); }
+  else if (ubi === "incierta" || pocos) { r.k = "triangular"; r.por.push(pocos ? `la clase tiene solo ${nc} contratos distintos: el valor más probable es poco estable y conviene repartir el peso por igual` : "la información del proyecto es escasa: se reparte el peso por igual entre los tres escenarios"); }
   else if (cola && st.mean > tc * 1.05) { r.k = "conservadora"; r.por.push(`la distribución tiene una cola larga hacia la derecha (asimetría ${fmt(st.skew, 2)}): con 1-4-1 el TE (${fmt(tc)} d) queda por debajo de la media histórica (${fmt(st.mean)} d)`); }
   else r.por.push(`la distribución es moderadamente simétrica (asimetría ${fmt(st.skew, 2)}) y el TE clásico (${fmt(tc)} d) está cerca de la media histórica (${fmt(st.mean)} d)`);
   if (disp && r.k !== "triangular") r.por.push(`la dispersión es alta (CV ${fmt(st.cv, 2)}): use la P80 para la reserva`);
@@ -355,12 +389,13 @@ function recomendar(st, ubi) {
 }
 
 function caso() {
-  const det = $("#f-det").value, amb = $("#f-amb").value, reg = $("#f-reg").value;
-  const u = ambitoUsado(det, amb, reg), ini = toUTC($("#f-ini").value), dias = +$("#f-dias").value;
-  const st = {}; VARS.forEach(v => st[v] = clase(det, u.nombre, v));
-  const nac = {}; VARS.forEach(v => nac[v] = clase(det, "Nacional", v));
-  const susp = stats(filas(det, u.nombre).map(r => r[5]));
-  return {det, amb, reg, u, ini, dias, st, nac, susp, w: pesos(), valor: +$("#f-valor").value || null, dep: $("#f-dep").value};
+  const rol = $("#f-rol").value, uni = $("#f-uni").value, det = $("#f-det").value, amb = $("#f-amb").value, reg = $("#f-reg").value;
+  const u = ambitoUsado(rol, det, amb, reg, uni), ini = toUTC($("#f-ini").value), dias = +$("#f-dias").value;
+  const st = {}; VARS.forEach(v => st[v] = clase(rol, det, u.nombre, v, uni));
+  const nac = {}; VARS.forEach(v => nac[v] = clase(rol, det, "Nacional", v, uni));
+  const F = filas(rol, det, u.nombre, uni);
+  const susp = stats(F.map(r => r[I.susp]));
+  return {rol, uni, det, amb, reg, u, ini, dias, st, nac, susp, F, w: pesos(), valor: +$("#f-valor").value || null, dep: $("#f-dep").value};
 }
 
 /* ---------------- gráficos ---------------- */
@@ -368,42 +403,41 @@ function niceStep(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (c
 function xTicks(lo, hi, n = 6) { const st = niceStep((hi - lo) / n); const t = []; for (let x = Math.ceil(lo / st) * st; x <= hi + 1e-9; x += st) t.push(x); return t; }
 
 function chartDens(C, opts = {}) {
-  const st = C.st.neto, W = opts.W || 1100, H = opts.H || 340, L = 54, R = 20, T = opts.mini ? 22 : 28, B = 40;
+  const st = C.st.neto, mini = !!opts.mini, W = opts.W || 1100, H = opts.H || (mini ? 190 : 330), L = mini ? 14 : 24, R = 20, T = mini ? 24 : 16, B = mini ? 30 : 78;
   if (!st || st.n < N_SUP) return `<p class="muted">Sin datos suficientes (n = ${st ? st.n : 0}).</p>`;
-  const otras = !opts.mini && $("#c-otras").checked, conNac = !opts.mini && $("#c-nac").checked && C.u.nombre !== "Nacional";
+  const otras = !mini && $("#c-otras").checked, conNac = !mini && $("#c-nac").checked && C.u.nombre !== "Nacional";
   const series = [st].concat(otras ? [C.st.plazo, C.st.bruto] : []).concat(conNac ? [C.nac.neto] : []);
-  let xmax = opts.xmax || Math.max(...series.filter(s => s.n >= N_SUP).map(s => quant(s.s, .98)), C.dias || 0) * 1.06;
-  const xmin = 0, x = v => L + (v - xmin) / (xmax - xmin) * (W - L - R);
-  // histograma
-  const bw = niceStep((xmax - xmin) / (opts.mini ? 14 : 28)), nb = Math.ceil((xmax - xmin) / bw), cnt = Array(nb).fill(0);
-  st.s.forEach(v => { const i = Math.min(nb - 1, Math.floor((v - xmin) / bw)); if (i >= 0) cnt[i]++; });
-  const dens = cnt.map(c => c / (st.n * bw));
-  const G = 200, grid = Array.from({length: G}, (_, i) => xmin + (xmax - xmin) * i / (G - 1));
-  const curv = s => grid.map(g => kdeF(s, g));
-  const cN = curv(st), cs = {neto: cN};
+  const xmax = opts.xmax || Math.max(...series.filter(s => s.n >= N_SUP).map(s => quant(s.s, .98)), C.dias || 0) * 1.06;
+  const x = v => L + v / xmax * (W - L - R);
+  const G = 240, grid = Array.from({length: G}, (_, i) => xmax * i / (G - 1)), curv = s => grid.map(g => kdeF(s, g));
+  const cs = {neto: curv(st)};
   if (otras) { if (C.st.plazo.n >= N_SUP) cs.plazo = curv(C.st.plazo); if (C.st.bruto.n >= N_SUP) cs.bruto = curv(C.st.bruto); }
   if (conNac && C.nac.neto.n >= N_SUP) cs.nac = curv(C.nac.neto);
-  const ymax = Math.max(...dens, ...Object.values(cs).flat()) * 1.12, y = v => H - B - v / ymax * (H - B - T);
-  const cn = css("--s-neta"), ink = css("--ink"), ink2 = css("--ink2"), grd = css("--grid"), ax = css("--axis");
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Densidad de días netos">`;
-  xTicks(xmin, xmax, opts.mini ? 4 : 10).forEach(t => s += `<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H - B}" stroke="${grd}"/><text x="${x(t)}" y="${H - B + 16}" font-size="11" text-anchor="middle" fill="${ink2}">${fmt(t)}</text>`);
-  s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="${ax}"/><text x="${(L + W - R) / 2}" y="${H - 6}" font-size="11" text-anchor="middle" fill="${ink2}">días</text>`;
-  if (!opts.mini) s += `<text x="12" y="${(T + H - B) / 2}" font-size="11" fill="${ink2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle">densidad</text>`;
-  dens.forEach((d, i) => { if (d > 0) s += `<rect x="${x(xmin + i * bw) + 1}" y="${y(d)}" width="${Math.max(1, x(xmin + (i + 1) * bw) - x(xmin + i * bw) - 2)}" height="${H - B - y(d)}" fill="${cn}" opacity=".30" rx="2"><title>${fmt(xmin + i * bw)}–${fmt(xmin + (i + 1) * bw)} d: ${cnt[i]} contratos</title></rect>`; });
-  // área ≤ plazo programado
-  if (C.dias > 0) { const pts = grid.map((g, i) => [g, cN[i]]).filter(p => p[0] <= C.dias); if (pts.length) s += `<path d="M${x(pts[0][0])},${y(0)} ${pts.map(p => `L${x(p[0])},${y(p[1])}`).join(" ")} L${x(pts[pts.length - 1][0])},${y(0)}Z" fill="${cn}" opacity=".18"/>`; }
-  const linea = (arr, color, extra = "") => `<path d="M${grid.map((g, i) => `${x(g)},${y(arr[i])}`).join(" L")}" fill="none" stroke="${color}" stroke-width="2" ${extra}/>`;
+  const ymax = Math.max(...Object.values(cs).flat()) * 1.10, y = v => H - B - v / ymax * (H - B - T);
+  const cn = css("--s-neta"), ink = css("--ink"), ink2 = css("--ink2"), grd = css("--grid"), ax = css("--axis"), sf = css("--surface");
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Curva de densidad de los días netos">`;
+  xTicks(0, xmax, mini ? 4 : 10).forEach(t => s += `<line x1="${x(t)}" x2="${x(t)}" y1="${H - B}" y2="${H - B + 4}" stroke="${ax}"/><text x="${x(t)}" y="${H - B + 16}" font-size="${mini ? 10 : 11}" text-anchor="middle" fill="${ink2}">${fmt(t)}</text>`);
+  s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="${ax}"/>`;
+  if (!mini) s += `<text x="${W - R}" y="${H - B + 30}" font-size="11" text-anchor="end" fill="${ink2}">días netos</text>`;
+  if (C.dias > 0) { const k = grid.findIndex(g => g > C.dias); const pts = grid.map((g, i) => [g, cs.neto[i]]).slice(0, k < 0 ? G : k);
+    if (pts.length) { pts.push([Math.min(C.dias, xmax), kdeF(st, Math.min(C.dias, xmax))]); s += `<path d="M${x(0)},${y(0)} ${pts.map(p => `L${x(p[0])},${y(p[1])}`).join(" ")} L${x(pts[pts.length - 1][0])},${y(0)}Z" fill="${cn}" opacity=".22"/>`; } }
+  const linea = (arr, color, extra = "") => `<path d="M${grid.map((g, i) => `${x(g)},${y(arr[i])}`).join(" L")}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" ${extra}/>`;
   if (cs.nac) s += linea(cs.nac, css("--s-nac"), `stroke-dasharray="6 4"`);
-  if (cs.plazo) s += linea(cs.plazo, css("--s-plazo"), `opacity=".9"`);
-  if (cs.bruto) s += linea(cs.bruto, css("--s-bruta"), `opacity=".9"`);
-  s += linea(cN, cn, `stroke-width="2.5"`);
-  // marcas de escenario
-  const TE = te(st, C.w), marcas = [["O", st.O], ["MP", st.MP], ["TE", TE], ["P80", st.p80], ["P", st.P]];
-  let fila = 0;
-  marcas.forEach(([k, v], i) => { const xv = x(v); s += `<line x1="${xv}" x2="${xv}" y1="${T + 4}" y2="${H - B}" stroke="${k === "TE" ? ink : ink2}" stroke-width="${k === "TE" ? 1.6 : 1}" opacity=".8"/>`;
-    s += `<text x="${xv}" y="${T + (i % 2 ? 12 : 0) + 2}" font-size="11" text-anchor="middle" fill="${ink}" font-weight="${k === "TE" ? 700 : 500}">${k}</text>`; });
-  if (C.dias > 0 && C.dias <= xmax) s += `<line x1="${x(C.dias)}" x2="${x(C.dias)}" y1="${T}" y2="${H - B}" stroke="${ink}" stroke-width="2" stroke-dasharray="5 4"/><text x="${x(C.dias) + 5}" y="${H - B - 8}" font-size="11" fill="${ink}" font-weight="600">su plazo ${fmt(C.dias)} d</text>`;
-  if (opts.mini) s += `<text x="${L}" y="12" font-size="12" font-weight="600" fill="${ink}">${esc(opts.titulo)}</text>`;
+  if (cs.plazo) s += linea(cs.plazo, css("--s-plazo"), `opacity=".85"`);
+  if (cs.bruto) s += linea(cs.bruto, css("--s-bruta"), `opacity=".85"`);
+  s += linea(cs.neto, cn, `stroke-width="2.6"`);
+  const TE = te(st, C.w);
+  s += `<line x1="${x(TE)}" x2="${x(TE)}" y1="${y(kdeF(st, TE))}" y2="${H - B}" stroke="${ink}" stroke-width="1.4"/>`;
+  if (C.dias > 0 && C.dias <= xmax) s += `<line x1="${x(C.dias)}" x2="${x(C.dias)}" y1="${T}" y2="${H - B}" stroke="${ink}" stroke-width="1.8" stroke-dasharray="5 4"/>` +
+    (mini ? "" : `<text x="${x(C.dias) + 6}" y="${T + 10}" font-size="12" fill="${ink}" font-weight="600">su plazo ${fmt(C.dias)} d · ${pct(kdeCDF(st, C.dias))}</text>`);
+  // escenarios: puntos sobre la curva y etiquetas en una franja bajo el eje (sin cruzar el gráfico)
+  if (!mini) {
+    const marcas = [["O", st.O], ["MP", st.MP], ["TE", TE], ["P80", st.p80], ["P", st.P]].sort((a, b) => a[1] - b[1]);
+    const fin = [-1e9, -1e9];
+    marcas.forEach(([k, v]) => { const xv = x(v), fila = xv - fin[0] >= 70 ? 0 : (xv - fin[1] >= 70 ? 1 : 0); fin[fila] = xv; const yy = H - B + 36 + fila * 18;
+      s += `<circle cx="${xv}" cy="${y(kdeF(st, v))}" r="${k === "TE" ? 5 : 4}" fill="${k === "TE" ? ink : cn}" stroke="${sf}" stroke-width="2"/>`;
+      s += `<line x1="${xv}" x2="${xv}" y1="${H - B + 22}" y2="${yy - 10}" stroke="${grd}"/><text x="${xv}" y="${yy}" font-size="11.5" text-anchor="middle" fill="${ink}" font-weight="${k === "TE" ? 700 : 500}">${k} ${fmt(v)}</text>`; });
+  } else s += `<text x="${L}" y="13" font-size="12" font-weight="600" fill="${ink}">${esc(opts.titulo)}</text>`;
   s += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="${ink2}" visibility="hidden"/><rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - B - T}" fill="transparent"/></svg>`;
   return {svg: s, x, xmax, W, L, R, st};
 }
@@ -412,9 +446,37 @@ function interactivoDens(el, g, C) {
   hit.addEventListener("mousemove", e => {
     const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * g.W, d = (px - g.L) / (g.W - g.L - g.R) * g.xmax;
     if (d < 0) return; xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
-    showTip(e, `<b>${fmt(d)} días netos</b><br>Probabilidad de terminar la ejecución neta en ${fmt(d)} días o menos: <b>${pct(kdeCDF(g.st, d))}</b> (densidad) · ${pct(ecdf(g.st, d))} de los contratos observados`);
+    showTip(e, `<b>${fmt(d)} días netos</b><br>Probabilidad de terminar la ejecución neta en ${fmt(d)} días o menos: <b>${pct(kdeCDF(g.st, d))}</b>`);
   });
   hit.addEventListener("mouseleave", () => { xh.setAttribute("visibility", "hidden"); hideTip(); });
+}
+function histo(C) {
+  const st = C.st.neto, bw = +$("#h-bin").value || 30, xmax = Math.max(quant(st.s, .99), C.dias || 0) * 1.04;
+  const nb = Math.ceil(xmax / bw), cnt = Array(nb + 1).fill(0);
+  st.s.forEach(v => cnt[Math.min(nb, Math.floor(v / bw))]++);   // el último tramo acumula la cola
+  return {bw, nb, cnt, xmax: (nb + 1) * bw};
+}
+function chartHist(C) {
+  const st = C.st.neto; if (!st || st.n < N_SUP) return {svg: `<p class="muted">Sin datos suficientes.</p>`};
+  const h = histo(C), W = 1100, H = 300, L = 48, R = 20, T = 18, B = 44;
+  const x = v => L + v / h.xmax * (W - L - R), ymax = Math.max(...h.cnt) * 1.12, y = v => H - B - v / ymax * (H - B - T);
+  const cn = css("--s-neta"), nt = css("--neutral"), ink = css("--ink"), ink2 = css("--ink2"), grd = css("--grid"), ax = css("--axis");
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Histograma de días netos">`;
+  xTicks(0, ymax, 4).forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="${grd}"/><text x="${L - 8}" y="${y(t) + 4}" font-size="11" text-anchor="end" fill="${ink2}">${fmt(t)}</text>`);
+  xTicks(0, h.xmax, 10).forEach(t => s += `<text x="${x(t)}" y="${H - B + 16}" font-size="11" text-anchor="middle" fill="${ink2}">${fmt(t)}</text>`);
+  s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="${ax}"/><text x="${(L + W - R) / 2}" y="${H - 6}" font-size="11" text-anchor="middle" fill="${ink2}">días netos (tramos de ${h.bw} días; el último incluye la cola)</text>`;
+  s += `<text x="12" y="${(T + H - B) / 2}" font-size="11" fill="${ink2}" transform="rotate(-90 12 ${(T + H - B) / 2})" text-anchor="middle">${UN(C.uni)}</text>`;
+  let acum = 0;
+  h.cnt.forEach((c, i) => { acum += c; if (!c) return; const a = i * h.bw, b = (i + 1) * h.bw, dentro = C.dias > 0 && b - 1 <= C.dias;
+    s += `<rect class="hb" data-i="${i}" data-ac="${acum}" x="${x(a) + 1}" y="${y(c)}" width="${Math.max(1, x(b) - x(a) - 2)}" height="${H - B - y(c)}" fill="${dentro ? cn : nt}" rx="3"/>`;
+    if (x(b) - x(a) > 22) s += `<text x="${(x(a) + x(b)) / 2}" y="${y(c) - 4}" font-size="10" text-anchor="middle" fill="${ink2}">${c}</text>`; });
+  if (C.dias > 0 && C.dias <= h.xmax) s += `<line x1="${x(C.dias)}" x2="${x(C.dias)}" y1="${T}" y2="${H - B}" stroke="${ink}" stroke-width="1.8" stroke-dasharray="5 4"/><text x="${x(C.dias) + 6}" y="${T + 10}" font-size="12" fill="${ink}" font-weight="600">su plazo ${fmt(C.dias)} d</text>`;
+  return {svg: s + "</svg>", h};
+}
+function interactivoHist(el, C, h) {
+  el.querySelectorAll(".hb").forEach(r => { const i = +r.dataset.i, c = h.cnt[i], ac = +r.dataset.ac, n = C.st.neto.n, a = i * h.bw, b = (i + 1) * h.bw - 1;
+    r.addEventListener("mousemove", e => showTip(e, `<b>${fmt(a)}–${i === h.nb ? "más" : fmt(b)} días netos</b><br>${c} ${UN(C.uni)} (${pct(c / n)})<br>Acumulado hasta este tramo: ${ac} de ${n} (${pct(ac / n)})`));
+    r.addEventListener("mouseleave", hideTip); });
 }
 
 function chartRangos(items, opts) {   // items: {lab, st, color, gris}
@@ -447,26 +509,27 @@ function interactivoRangos(el, items, w) {
   });
 }
 
+const MI = C => C.uni === "contrato" ? I.mc : I.ml;
 function vecinosMonto(C) {
   if (!C.valor) return null;
-  const base = D.r.filter(r => CATS[r[0]] === C.det && r[6] > 0), k = Math.min(25, base.length);
+  const mi = MI(C), base = filas(C.rol, C.det, "Nacional", C.uni).filter(r => r[mi] > 0 && r[I.neto] !== null), k = Math.min(25, base.length);
   if (k < N_SUP) return null;
   const lv = Math.log(C.valor / 1e6);
-  const ord = base.map(r => [Math.abs(Math.log(r[6]) - lv), r]).sort((a, b) => a[0] - b[0]).slice(0, k).map(a => a[1]);
-  return {base, vec: ord, st: stats(ord.map(r => r[COL.neto])), lo: Math.min(...ord.map(r => r[6])), hi: Math.max(...ord.map(r => r[6]))};
+  const ord = base.map(r => [Math.abs(Math.log(r[mi]) - lv), r]).sort((a, b) => a[0] - b[0]).slice(0, k).map(a => a[1]);
+  return {base, vec: ord, mi, st: stats(ord.map(r => r[I.neto])), lo: Math.min(...ord.map(r => r[mi])), hi: Math.max(...ord.map(r => r[mi]))};
 }
 function chartMonto(C, V) {
   if (!V) return `<p class="muted">Escriba un monto para ver los contratos parecidos.</p>`;
-  const W = 540, H = 300, L = 50, R = 34, T = 14, B = 40, b = V.base;
-  const lx = b.map(r => Math.log10(r[6])), lmin = Math.floor(Math.min(...lx) * 2) / 2, lmax = Math.ceil(Math.max(...lx) * 2) / 2;
-  const ymax = quant(b.map(r => r[4]).sort((a, c) => a - c), .98) * 1.1;
+  const W = 540, H = 300, L = 50, R = 34, T = 14, B = 40, b = V.base, mi = V.mi;
+  const lx = b.map(r => Math.log10(r[mi])), lmin = Math.floor(Math.min(...lx) * 2) / 2, lmax = Math.ceil(Math.max(...lx) * 2) / 2;
+  const ymax = quant(b.map(r => r[I.neto]).sort((a, c) => a - c), .98) * 1.1;
   const x = v => L + (Math.log10(v) - lmin) / (lmax - lmin) * (W - L - R), y = v => H - B - Math.min(v, ymax) / ymax * (H - B - T);
   const set = new Set(V.vec), cn = css("--s-neta"), ink2 = css("--ink2"), grd = css("--grid");
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monto frente a días netos">`;
   for (let e = Math.ceil(lmin); e <= lmax; e++) { const v = Math.pow(10, e); s += `<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H - B}" stroke="${grd}"/><text x="${x(v)}" y="${H - B + 15}" font-size="10" text-anchor="middle" fill="${ink2}">${v >= 1000 ? fmt(v / 1000) + " mil M" : fmt(v) + " M"}</text>`; }
   xTicks(0, ymax, 5).forEach(t => s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="${grd}"/><text x="${L - 6}" y="${y(t) + 4}" font-size="10" text-anchor="end" fill="${ink2}">${fmt(t)}</text>`);
-  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="${ink2}">monto del contrato (escala logarítmica, pesos corrientes)</text><text x="11" y="${(T + H - B) / 2}" font-size="11" fill="${ink2}" transform="rotate(-90 11 ${(T + H - B) / 2})" text-anchor="middle">días netos</text>`;
-  b.forEach(r => s += `<circle cx="${x(r[6])}" cy="${y(r[4])}" r="${set.has(r) ? 4.5 : 3}" fill="${set.has(r) ? cn : css("--neutral")}" opacity="${set.has(r) ? .9 : .55}" stroke="${css("--surface")}" stroke-width="1"><title>${cop(r[6] * 1e6)} · ${fmt(r[4])} días netos</title></circle>`);
+  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" font-size="11" text-anchor="middle" fill="${ink2}">monto ${C.uni === "contrato" ? "del contrato" : "de la llave"} (escala logarítmica, pesos corrientes)</text><text x="11" y="${(T + H - B) / 2}" font-size="11" fill="${ink2}" transform="rotate(-90 11 ${(T + H - B) / 2})" text-anchor="middle">días netos</text>`;
+  b.forEach(r => s += `<circle cx="${x(r[mi])}" cy="${y(r[I.neto])}" r="${set.has(r) ? 4.5 : 3}" fill="${set.has(r) ? cn : css("--neutral")}" opacity="${set.has(r) ? .9 : .55}" stroke="${css("--surface")}" stroke-width="1"><title>${cop(r[mi] * 1e6)} · ${fmt(r[I.neto])} días netos</title></circle>`);
   s += `<line x1="${x(C.valor / 1e6)}" x2="${x(C.valor / 1e6)}" y1="${T}" y2="${H - B}" stroke="${css("--ink")}" stroke-dasharray="5 4"/>`;
   return s + "</svg>";
 }
@@ -478,29 +541,38 @@ function render() {
   const {st, u, w} = C, sn = st.neto;
   $("#f-reg").disabled = C.amb === "NACIONAL";
   const av = [];
-  if (u.motivo !== "propio" && u.motivo !== "elegido") av.push(`<div class="note">Se usa la estimación <b>nacional</b> porque ${esc(u.motivo)}. Con menos de ${N_MIN} contratos la forma de la distribución no es confiable.</div>`);
+  if (u.motivo !== "propio" && u.motivo !== "elegido") av.push(`<div class="note">Se usa la estimación <b>nacional</b> porque ${esc(u.motivo)}. Con menos de ${N_MIN} contratos distintos la forma de la distribución no es confiable.</div>`);
+  if (C.uni === "llave") av.push(`<div class="infobox small">Unidad <b>llave</b>: cada sede del contrato es un caso, con la duración de su contrato. Un contrato con muchas sedes pesa más. Para que cada contrato cuente una sola vez, cambie la unidad a <b>contrato</b>.</div>`);
+  if (C.rol !== "OBRA") av.push(`<div class="infobox small">Está estimando contratos de <b>${esc(rolTxt(C.rol).toLowerCase())}</b>: sus plazos acompañan a la obra pero no son la duración de la obra.</div>`);
   if (C.det.includes("sin detalle")) av.push(`<div class="note">“Sin detalle” agrupa contratos a los que falta el detalle de intervención en el Formulario; úselo solo como referencia.</div>`);
   if (C.det === "Nuevo") av.push(`<div class="infobox">En Nuevo conviven obras pequeñas (complementarias, de pocos meses) y colegios completos: la distribución tiene dos grupos. Use la sección de monto parecido para ubicar su caso.</div>`);
   $("#avisos").innerHTML = av.join("");
   if (!sn || sn.n < N_SUP) { $("#kpis").innerHTML = `<div class="note">No hay contratos suficientes para esta clase.</div>`; return; }
   const TE = te(sn, w), TEb = te(st.bruto, w), pH = C.dias > 0 ? kdeCDF(sn, C.dias) : NaN, pM = C.dias > 0 ? Phi((C.dias - TE) / sn.sigma) : NaN;
   const pE = C.dias > 0 ? ecdf(sn, C.dias) : NaN;
-  const exced = filas(C.det, u.nombre).filter(r => r[4] > r[2] + 2).length / sn.n;
+  const exced = C.F.filter(r => r[I.neto] !== null && r[I.neto] > r[I.plazo] + 2).length / sn.n;
   const conSusp = C.susp.s ? C.susp.s.filter(v => v > 0).length / C.susp.n : NaN;
-  const ambTxt = u.nombre === "Nacional" ? "nacional" : "región " + u.nombre;
+  const ambTxt = (u.nombre === "Nacional" ? "nacional" : "región " + u.nombre) + " · " + rolTxt(C.rol).toLowerCase();
   $("#kpis").innerHTML = [
     ["kpi-prob", "Probabilidad de cumplir su plazo (ejecución neta)", pct(pH), `${fmt(C.dias)} días programados · modelo PERT con sus pesos ${pct(pM)}`],
     ["kpi-te", "Tiempo esperado TE (ejecución neta)", fmt(TE) + " d", `termina ${fdia(C.ini, TE)} · pesos ${w.join("-")} · ${ambTxt}`],
     ["kpi-res", "Reserva sugerida (P80 − TE, neta)", fmt(sn.p80 - TE) + " d", `P80 ${fmt(sn.p80)} d · termina ${fdia(C.ini, sn.p80)}`],
-    ["kpi-pvr", "Plazo inicial vs real neto (medianas)", `${fmt(st.plazo.p50)} vs ${fmt(sn.p50)} d`, `el real neto superó el plazo inicial en ${pct(exced)} de los contratos`],
-    ["kpi-susp", "Suspensión (calendario − neto)", fmt(TEb - TE) + " d", `TE con suspensiones ${fmt(TEb)} d · ${pct(conSusp)} de los contratos se suspendió`]
+    ["kpi-pvr", "Plazo inicial vs real neto (medianas)", `${fmt(st.plazo.p50)} vs ${fmt(sn.p50)} d`, `el real neto superó el plazo inicial en ${pct(exced)} de las ${UN(C.uni)}`],
+    ["kpi-susp", "Suspensión (calendario − neto)", fmt(TEb - TE) + " d", `TE con suspensiones ${fmt(TEb)} d · ${pct(conSusp)} de las ${UN(C.uni)} tuvo suspensión`]
   ].map(([k, l, v, s]) => `<div class="kpi"><button class="ib i" data-info="${k}">i</button><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join("");
 
   // densidad
-  $("#dens-hint").textContent = `Clase de referencia: ${C.det} · ${u.nombre === "Nacional" ? "nacional" : "región natural " + u.nombre} · ${sn.n} contratos terminados · base: plazo_real_neto_dias = (última terminación − inicio + 1) − días suspendidos.`;
+  const clTxt = `${rolTxt(C.rol)} · ${C.det} · ${u.nombre === "Nacional" ? "nacional" : "región natural " + u.nombre} · ${sn.n} ${UN(C.uni)} de ${sn.nc} contratos terminados`;
+  $("#dens-hint").textContent = `Clase de referencia: ${clTxt}. Base: plazo_real_neto_dias = (última terminación − inicio + 1) − días suspendidos.`;
   const g = chartDens(C); $("#ch-dens").innerHTML = g.svg; interactivoDens($("#ch-dens"), g, C);
-  const nacTxt = u.nombre !== "Nacional" && C.nac.neto.n >= N_SUP ? ` A nivel nacional la probabilidad sería ${pct(kdeCDF(C.nac.neto, C.dias))} (n ${C.nac.neto.n}).` : "";
-  $("#dens-txt").innerHTML = `<b>Lectura:</b> de cada 100 contratos de ${esc(C.det.toLowerCase())} ${u.nombre === "Nacional" ? "en el país" : "en la región " + esc(u.nombre)}, unos <b>${Math.round(100 * pH)}</b> terminaron su ejecución neta (sin contar los días suspendidos) en ${fmt(C.dias)} días o menos (${pct(pE)} de los observados; la curva suaviza el histograma). Lo más frecuente fue ${fmt(sn.MP)} días (MP); la mitad terminó en ${fmt(sn.p50)} días o menos, y solo 1 de cada 10 pasó de ${fmt(sn.P)} días (P).${nacTxt} Si además hay suspensiones como las del histórico, el calendario se alarga unos ${fmt(TEb - TE)} días.`;
+  const nacTxt = u.nombre !== "Nacional" && C.nac.neto.n >= N_SUP ? ` A nivel nacional sería ${pct(kdeCDF(C.nac.neto, C.dias))} (${C.nac.neto.n} ${UN(C.uni)}).` : "";
+  $("#dens-txt").innerHTML = `<b>Lectura:</b> la curva muestra qué tan probable es cada duración de la ejecución neta. El área sombreada, a la izquierda de su plazo, es <b>${pct(pH)}</b>: esa es la probabilidad de que la obra ejecute en ${fmt(C.dias)} días o menos sin contar suspensiones.${nacTxt} El punto más alto de la curva es el MP (${fmt(sn.MP)} días); O (${fmt(sn.O)}) y P (${fmt(sn.P)}) dejan fuera el 10 % más rápido y el 10 % más lento. Si la curva tiene una cola larga a la derecha, hay casos que se alargan mucho: considere pesos conservadores y la reserva hasta P80 (${fmt(sn.p80)} días).`;
+  // histograma
+  const gh = chartHist(C); $("#ch-hist").innerHTML = gh.svg;
+  if (gh.h) { interactivoHist($("#ch-hist"), C, gh.h);
+    const imax = gh.h.cnt.indexOf(Math.max(...gh.h.cnt)), bw = gh.h.bw, dentro = sn.s.filter(v => v <= C.dias).length;
+    $("#hist-hint").textContent = `Mismos datos que la curva (${clTxt}), contados por tramos. La altura de cada barra es el número de ${UN(C.uni)} cuya ejecución neta cayó en ese tramo.`;
+    $("#hist-txt").innerHTML = `<b>Lectura:</b> de ${sn.n} ${UN(C.uni)}, <b>${dentro} (${pct(dentro / sn.n)})</b> ejecutaron en ${fmt(C.dias)} días netos o menos (barras verdes). El tramo más frecuente fue ${fmt(imax * bw)}–${fmt((imax + 1) * bw - 1)} días, con ${gh.h.cnt[imax]} ${UN(C.uni)}. Este porcentaje es el conteo directo; la curva de arriba lo suaviza (${pct(pH)}). Si ambos difieren mucho, hay pocos casos o grupos marcados: mire la forma de las barras antes de decidir.`; }
 
   // pesos
   const rec = recomendar(sn, $("#w-ubi").value);
@@ -523,17 +595,17 @@ function render() {
   $("#t-fechas").innerHTML = `<thead><tr><th class="t">Escenario</th><th>Días netos</th><th>Terminación (ejecución neta)</th><th>Días calendario</th><th>Terminación (calendario)</th></tr></thead><tbody>` +
     fil.map(([k, n, b]) => `<tr><td class="t">${k}</td><td>${fmt(n)}</td><td>${fdia(C.ini, n)}</td><td>${fmt(b)}</td><td>${fdia(C.ini, b)}</td></tr>`).join("") +
     `<tr class="sel"><td class="t"><b>Su programación</b></td><td colspan="2"><b>${fmt(C.dias)} d → ${fdia(C.ini, C.dias)}</b></td><td colspan="2" class="t small">probabilidad de cumplir (neta) ${pct(pH)}</td></tr></tbody>`;
-  const rz = stats(filas(C.det, u.nombre).filter(r => r[2] > 0).map(r => r[4] / r[2]));
+  const rz = stats(C.F.filter(r => r[I.plazo] > 0 && r[I.neto] !== null).map(r => r[I.neto] / r[I.plazo]));
   $("#t-escal").innerHTML = rz.n >= N_SUP && C.dias > 0 ? `<thead><tr><th class="t">Escenario</th><th>Razón neto / plazo inicial</th><th>Días netos para su plazo</th><th>Terminación</th></tr></thead><tbody>` +
     [["O", rz.O], ["MP", rz.MP], ["TE", te(rz, w)], ["P80", rz.p80], ["P", rz.P]].map(([k, r]) => `<tr><td class="t">${k}</td><td>${fmt(r, 2)}</td><td>${fmt(r * C.dias)}</td><td>${fdia(C.ini, r * C.dias)}</td></tr>`).join("") + "</tbody>" : `<tbody><tr><td class="t muted">Escriba un plazo programado.</td></tr></tbody>`;
 
   // monto
   C.V = vecinosMonto(C);
-  $("#monto-hint").innerHTML = C.V ? `Los ${C.V.vec.length} contratos de ${esc(C.det.toLowerCase())} (nacional) con monto más cercano a ${cop(C.valor)}: entre ${cop(C.V.lo * 1e6)} y ${cop(C.V.hi * 1e6)}. Puntos verdes = contratos parecidos; línea = su monto.` : "Contratos del mismo detalle con monto más cercano al suyo (pesos corrientes, sin indexar).";
+  $("#monto-hint").innerHTML = C.V ? `Las ${C.V.vec.length} ${UN(C.uni)} de ${esc(rolTxt(C.rol).toLowerCase())} · ${esc(C.det.toLowerCase())} (nacional) con monto ${C.uni === "contrato" ? "del contrato" : "de la llave"} más cercano a ${cop(C.valor)}: entre ${cop(C.V.lo * 1e6)} y ${cop(C.V.hi * 1e6)}. Puntos verdes = casos parecidos; línea = su monto.` : "Casos del mismo rol y detalle con monto más cercano al suyo (pesos corrientes, sin indexar).";
   $("#ch-monto").innerHTML = chartMonto(C, C.V);
   const sv = C.V && C.V.st;
   $("#t-monto").innerHTML = sv && sv.n >= N_SUP ? `<thead><tr><th class="t">Días netos</th><th>O</th><th>MP</th><th>P</th><th>TE</th><th>P80</th><th>Prob. de cumplir su plazo</th></tr></thead><tbody>
-    <tr><td class="t">Contratos de monto parecido (n ${sv.n})</td><td>${fmt(sv.O)}</td><td>${fmt(sv.MP)}</td><td>${fmt(sv.P)}</td><td><b>${fmt(te(sv, w))}</b></td><td>${fmt(sv.p80)}</td><td>${pct(kdeCDF(sv, C.dias))}</td></tr>
+    <tr><td class="t">${UN(C.uni)[0].toUpperCase() + UN(C.uni).slice(1)} de monto parecido (n ${sv.n})</td><td>${fmt(sv.O)}</td><td>${fmt(sv.MP)}</td><td>${fmt(sv.P)}</td><td><b>${fmt(te(sv, w))}</b></td><td>${fmt(sv.p80)}</td><td>${pct(kdeCDF(sv, C.dias))}</td></tr>
     <tr><td class="t">Toda la clase del caso (n ${sn.n})</td><td>${fmt(sn.O)}</td><td>${fmt(sn.MP)}</td><td>${fmt(sn.P)}</td><td>${fmt(TE)}</td><td>${fmt(sn.p80)}</td><td>${pct(pH)}</td></tr></tbody>` : "";
   if ($("#tab-amb").classList.contains("on")) renderAmb();
 }
@@ -541,33 +613,36 @@ function render() {
 /* ---------------- ámbitos ---------------- */
 fill("#a-var", VARS, VARS.map(v => NOMBRE[v]));
 $("#a-var").value = "neto";
-fill("#a-det", CATS.filter(c => D.r.some(r => CATS[r[0]] === c)));
+fill("#a-rol", ROLES, ROLES.map(rolTxt));
+fill("#a-det", catsDe(ROLES[0]));
 ["#a-det", "#a-var"].forEach(s => $(s).addEventListener("input", renderAmb));
+$("#a-rol").addEventListener("change", () => { $("#a-rol").dataset.tocado = "1"; fill("#a-det", catsDe($("#a-rol").value)); renderAmb(); });
 let AMB_ROWS = [];
 function renderAmb() {
   if (!C) return;
+  if (!$("#a-rol").dataset.tocado) { $("#a-rol").value = C.rol; fill("#a-det", catsDe(C.rol)); }
   if (!$("#a-det").dataset.tocado) { $("#a-det").value = C.det; }
-  const det = $("#a-det").value, v = $("#a-var").value, w = C.w;
+  const rol = $("#a-rol").value, det = $("#a-det").value, v = $("#a-var").value, w = C.w, uni = C.uni;
   const ambs = ["Nacional"].concat(REGS);
-  const items = ambs.map(a => { const st = clase(det, a, v); return {lab: a === "Nacional" ? "Nacional" : a, st, color: css(CVAR[v]), gris: a !== "Nacional" && st.n < N_MIN}; });
+  const items = ambs.map(a => { const st = clase(rol, det, a, v, uni); return {lab: a === "Nacional" ? "Nacional" : a, st, color: css(CVAR[v]), gris: a !== "Nacional" && !suficiente(st)}; });
   const xmax = Math.max(...items.filter(i => i.st.n >= N_SUP).map(i => i.st.P), C.dias || 0) * 1.08;
   $("#ch-amb").innerHTML = chartRangos(items, {w, dias: C.dias, xmax, L: 120, aria: "Escenarios por ámbito"}); interactivoRangos($("#ch-amb"), items, w);
   AMB_ROWS = items.map(i => ({amb: i.lab, ...i.st, TE: i.st.n >= N_SUP ? te(i.st, w) : NaN, prob: i.st.n >= N_SUP && C.dias > 0 ? kdeCDF(i.st, C.dias) : NaN,
-    suf: i.st.n >= N_MIN ? "propia (n ≥ 15)" : (i.st.n >= N_SUP ? "descriptiva; usa nacional" : "insuficiente; usa nacional")}));
-  $("#t-amb").innerHTML = `<thead><tr><th class="t">Ámbito</th><th>n</th><th class="t">Estimación</th><th>O</th><th>MP</th><th>P</th><th>TE</th><th>σ</th><th>P80</th><th>Mediana</th><th>Media</th><th>Prob. de no superar ${fmt(C.dias)} d</th></tr></thead><tbody>` +
-    AMB_ROWS.map(r => `<tr class="${r.amb === C.u.nombre && det === C.det ? "sel" : ""}"><td class="t">${esc(r.amb)}</td><td>${r.n}</td><td class="t small">${r.suf}</td><td>${fmt(r.O)}</td><td>${fmt(r.MP)}</td><td>${fmt(r.P)}</td><td><b>${fmt(r.TE)}</b></td><td>${fmt(r.sigma)}</td><td>${fmt(r.p80)}</td><td>${fmt(r.p50)}</td><td>${fmt(r.mean)}</td><td>${pct(r.prob)}</td></tr>`).join("") + "</tbody>";
+    suf: suficiente(i.st) ? "propia (≥ 15 contratos)" : (i.st.n >= N_SUP ? "descriptiva; usa nacional" : "insuficiente; usa nacional")}));
+  $("#t-amb").innerHTML = `<thead><tr><th class="t">Ámbito</th><th>n ${UN(uni)}</th><th>contratos</th><th class="t">Estimación</th><th>O</th><th>MP</th><th>P</th><th>TE</th><th>σ</th><th>P80</th><th>Mediana</th><th>Media</th><th>Prob. de no superar ${fmt(C.dias)} d</th></tr></thead><tbody>` +
+    AMB_ROWS.map(r => `<tr class="${r.amb === C.u.nombre && det === C.det && rol === C.rol ? "sel" : ""}"><td class="t">${esc(r.amb)}</td><td>${r.n}</td><td>${r.nc}</td><td class="t small">${r.suf}</td><td>${fmt(r.O)}</td><td>${fmt(r.MP)}</td><td>${fmt(r.P)}</td><td><b>${fmt(r.TE)}</b></td><td>${fmt(r.sigma)}</td><td>${fmt(r.p80)}</td><td>${fmt(r.p50)}</td><td>${fmt(r.mean)}</td><td>${pct(r.prob)}</td></tr>`).join("") + "</tbody>";
   // paneles
-  const xm = Math.max(...ambs.map(a => clase(det, a, v)).filter(s => s.n >= N_SUP).map(s => quant(s.s, .98)), C.dias || 0) * 1.06;
-  $("#ch-mult").innerHTML = ambs.map((a, i) => { const st = clase(det, a, v); const fake = {st: {neto: st}, nac: {}, u: {nombre: a}, dias: C.dias, w};
-    const gg = st.n >= N_SUP ? chartDens(fake, {mini: true, W: 420, H: 200, xmax: xm, titulo: `${a} · n ${st.n}${a !== "Nacional" && st.n < N_MIN ? " (descriptivo)" : ""}`}) : null;
+  const xm = Math.max(...ambs.map(a => clase(rol, det, a, v, uni)).filter(s => s.n >= N_SUP).map(s => quant(s.s, .98)), C.dias || 0) * 1.06;
+  $("#ch-mult").innerHTML = ambs.map((a, i) => { const st = clase(rol, det, a, v, uni); const fake = {st: {neto: st}, nac: {}, u: {nombre: a}, dias: C.dias, w, uni};
+    const gg = st.n >= N_SUP ? chartDens(fake, {mini: true, W: 420, H: 190, xmax: xm, titulo: `${a} · ${uni === "llave" ? st.n + " llaves · " : ""}${st.nc} contratos${a !== "Nacional" && !suficiente(st) ? " (descriptivo)" : ""}`}) : null;
     return `<div class="card" style="margin:0;padding:10px" data-i="${i}">${gg ? gg.svg : `<b>${esc(a)}</b><p class="muted small">n = ${st.n}: sin datos suficientes</p>`}</div>`; }).join("");
-  $$("#ch-mult .card").forEach(cd => { const a = ambs[+cd.dataset.i], st = clase(det, a, v); if (st.n >= N_SUP) { const svg = cd.querySelector("svg"); const W = 420, L = 54, R = 20;
+  $$("#ch-mult .card").forEach(cd => { const a = ambs[+cd.dataset.i], st = clase(rol, det, a, v, uni); if (st.n >= N_SUP) { const svg = cd.querySelector("svg"); const W = 420, L = 14, R = 20;
     cd.querySelector(".hit").addEventListener("mousemove", e => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * W, d = (px - L) / (W - L - R) * xm; if (d >= 0) showTip(e, `<b>${esc(a)}</b>: ${fmt(d)} d → ${pct(kdeCDF(st, d))}`); });
     cd.querySelector(".hit").addEventListener("mouseleave", hideTip); } });
 }
 $("#a-det").addEventListener("change", () => $("#a-det").dataset.tocado = "1");
-$("#a-csv").onclick = () => { const L = [csvLine(["detalle", "medida", "ambito", "n", "estimacion", "O_p10", "MP", "P_p90", "TE", "pesos", "sigma", "p80", "mediana", "media", "prob_no_superar_plazo", "plazo_programado"])];
-  AMB_ROWS.forEach(r => L.push(csvLine([$("#a-det").value, NOMBRE[$("#a-var").value], r.amb, r.n, r.suf, r.O, r.MP, r.P, r.TE, C.w.join("-"), r.sigma, r.p80, r.p50, r.mean, r.prob, C.dias].map(num))));
+$("#a-csv").onclick = () => { const L = [csvLine(["rol", "unidad", "detalle", "medida", "ambito", "n", "contratos", "estimacion", "O_p10", "MP", "P_p90", "TE", "pesos", "sigma", "p80", "mediana", "media", "prob_no_superar_plazo", "plazo_programado"])];
+  AMB_ROWS.forEach(r => L.push(csvLine([$("#a-rol").value, C.uni, $("#a-det").value, NOMBRE[$("#a-var").value], r.amb, r.n, r.nc, r.suf, r.O, r.MP, r.P, r.TE, C.w.join("-"), r.sigma, r.p80, r.p50, r.mean, r.prob, C.dias].map(num))));
   bajar(`ambitos_${$("#a-det").value}_${$("#a-var").value}.csv`.normalize("NFKD").replace(/[^\w.-]+/g, "_"), "﻿" + L.join("\n"), "text/csv;charset=utf-8"); };
 
 /* ---------------- descargas e informe ---------------- */
@@ -575,13 +650,13 @@ function bajar(nombre, contenido, tipo) { const b = new Blob([contenido], {type:
 const csvLine = a => a.map(v => { const s = String(v ?? ""); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(";");
 const num = x => typeof x === "number" ? (isFinite(x) ? x.toFixed(2).replace(".", ",") : "") : x;
 $("#b-print").onclick = () => window.print();
-$("#b-csv").onclick = () => { const L = [csvLine(["detalle", "ambito", "medida", "O_p10", "MP", "P_p90", "TE", "pesos", "sigma", "p80", "media", "mediana", "de", "n", "fecha_inicio", "fecha_TE", "fecha_P80"])];
-  VARS.forEach(v => { const s = C.st[v]; if (s.n >= N_SUP) { const t = te(s, C.w); L.push(csvLine([C.det, C.u.nombre, NOMBRE[v], s.O, s.MP, s.P, t, C.w.join("-"), s.sigma, s.p80, s.mean, s.p50, s.sd, s.n, iso(C.ini), fdia(C.ini, t), fdia(C.ini, s.p80)].map(num))); } });
-  bajar(`escenarios_${C.det}_${C.u.nombre}.csv`.normalize("NFKD").replace(/[^\w.-]+/g, "_"), "﻿" + L.join("\n"), "text/csv;charset=utf-8"); };
+$("#b-csv").onclick = () => { const L = [csvLine(["rol", "unidad", "detalle", "ambito", "medida", "O_p10", "MP", "P_p90", "TE", "pesos", "sigma", "p80", "media", "mediana", "de", "n", "fecha_inicio", "fecha_TE", "fecha_P80"])];
+  VARS.forEach(v => { const s = C.st[v]; if (s.n >= N_SUP) { const t = te(s, C.w); L.push(csvLine([C.rol, C.uni, C.det, C.u.nombre, NOMBRE[v], s.O, s.MP, s.P, t, C.w.join("-"), s.sigma, s.p80, s.mean, s.p50, s.sd, s.n, iso(C.ini), fdia(C.ini, t), fdia(C.ini, s.p80)].map(num))); } });
+  bajar(`escenarios_${C.rol}_${C.det}_${C.u.nombre}.csv`.normalize("NFKD").replace(/[^\w.-]+/g, "_"), "﻿" + L.join("\n"), "text/csv;charset=utf-8"); };
 $("#b-informe").onclick = () => {
   const raiz = document.documentElement, tema = raiz.dataset.theme; raiz.dataset.theme = "light";
-  const g = chartDens(C).svg, ge = chartRangos(VARS.map(v => ({lab: CORTO[v], st: C.st[v], color: css(CVAR[v])})), {w: C.w, dias: C.dias, L: 170});
-  const ambs = ["Nacional"].concat(REGS), ga = chartRangos(ambs.map(a => ({lab: a, st: clase(C.det, a, "neto"), color: css("--s-neta"), gris: a !== "Nacional" && clase(C.det, a, "neto").n < N_MIN})), {w: C.w, dias: C.dias, L: 120});
+  const g = chartDens(C).svg, gh = chartHist(C).svg, ge = chartRangos(VARS.map(v => ({lab: CORTO[v], st: C.st[v], color: css(CVAR[v])})), {w: C.w, dias: C.dias, L: 170});
+  const ambs = ["Nacional"].concat(REGS), ga = chartRangos(ambs.map(a => ({lab: a, st: clase(C.rol, C.det, a, "neto", C.uni), color: css("--s-neta"), gris: a !== "Nacional" && !suficiente(clase(C.rol, C.det, a, "neto", C.uni))})), {w: C.w, dias: C.dias, L: 120});
   const gm = chartMonto(C, C.V);
   if (tema) raiz.dataset.theme = tema; else delete raiz.dataset.theme;
   const st = `body{font-family:system-ui,Segoe UI,Arial,sans-serif;color:#191919;max-width:1000px;margin:24px auto;padding:0 16px;font-size:14px;line-height:1.45}h1{font-size:20px;color:#1f4e78}h2{font-size:16px;margin-top:24px;color:#1f4e78}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e7e7e7;padding:5px 7px;text-align:right}td.t,th.t{text-align:left}th{color:#666}.muted{color:#666}.small{font-size:12px}.infobox{background:#eaf3fd;color:#123a63;border-radius:8px;padding:8px 12px}.okbox{background:#e6f7f1;color:#0b5a45;border-radius:8px;padding:8px 12px}.note{background:#fff4d6;color:#6b4a00;border-radius:8px;padding:8px 12px}.ib,button{display:none}tr.sel td{background:#eaf3fd}svg{max-width:100%;height:auto}`;
@@ -591,6 +666,7 @@ $("#b-informe").onclick = () => {
 <h1>SIEP-IA · Informe de tiempos de obra (PERT) para estructuración</h1>
 <p class="muted">FFIE · Coordinación de Innovación y Analítica de Datos · generado ${new Date().toISOString().slice(0, 10)} · base maestra con corte ${D.meta.corte} (versión ${D.meta.version}) · uso interno</p>
 <h2>1. Caso</h2><table><tbody>
+<tr><td class="t">Tipo de contrato (rol) · unidad de conteo</td><td>${esc(rolTxt(C.rol))} · ${C.uni}</td></tr>
 <tr><td class="t">Detalle de intervención</td><td>${esc(C.det)}</td></tr>
 <tr><td class="t">Ámbito pedido / usado</td><td>${C.amb === "NACIONAL" ? "Nacional" : "Región natural " + esc(C.reg)} / <b>${esc(C.u.nombre)}</b>${C.dep ? " · departamento " + esc(C.dep) : ""}</td></tr>
 <tr><td class="t">Monto de obra</td><td>${cop(C.valor)}</td></tr>
@@ -599,16 +675,16 @@ $("#b-informe").onclick = () => {
 ${$("#avisos").innerHTML}
 <h2>2. Resultado</h2><table><tbody>${filasK}</tbody></table>
 <div class="infobox" style="margin-top:8px">${$("#dens-txt").innerHTML}</div>
-<h2>3. Distribución de los días netos (ejecución real sin suspensiones)</h2>${g}
+<h2>3. Distribución de los días netos (ejecución real sin suspensiones)</h2><h3>Curva de probabilidad (densidad)</h3>${g}<h3>Histograma</h3>${gh}<div class="infobox">${$("#hist-txt").innerHTML}</div>
 <h2>4. Escenarios de las tres medidas (días)</h2><p class="small muted">${SIGLAS.map(([k, t]) => `<b>${k}</b> ${t}`).join(" · ")}</p><table>${$("#t-esc").innerHTML}</table>${ge}
 <h2>5. Pesos del tiempo esperado</h2><div class="okbox">${$("#w-rec").innerHTML}</div><table>${$("#t-pesos").innerHTML}</table>
 <h2>6. Fechas de terminación</h2><table>${$("#t-fechas").innerHTML}</table><h3>Ajuste a su plazo programado</h3><table>${$("#t-escal").innerHTML}</table>
 <h2>7. Comparación de ámbitos (días netos)</h2>${ga}
 <h2>8. Contratos de monto parecido</h2><p class="small muted">${$("#monto-hint").innerHTML}</p><div style="max-width:600px">${gm}</div><table>${$("#t-monto").innerHTML}</table>
 <h2>9. Cómo leer este informe</h2>${GUIA_CORTA()}
-<p class="muted small">Fuente: base maestra de tiempos SIEP-IA (Calculadoras de Trazabilidad de nuevos y ampliaciones y de mejoramientos, Formulario de Alertas de Dirección Técnica e Información Financiera FFIE), contratos de obra TERMINADOS (fecha final ≤ corte y etapa de cierre) con inicio desde 2020. Estimación de apoyo: no reemplaza el cronograma del estructurador ni la revisión técnica.</p>
+<p class="muted small">Fuente: base maestra de tiempos SIEP-IA (Calculadoras de Trazabilidad de nuevos y ampliaciones y de mejoramientos, Formulario de Alertas de Dirección Técnica e Información Financiera FFIE), pestaña llaves depurada (sin llave ni número de contrato vacíos) con contratos TERMINADOS (fecha final ≤ corte) e inicio desde 2020. Estimación de apoyo: no reemplaza el cronograma del estructurador ni la revisión técnica.</p>
 </body></html>`;
-  bajar(`informe_tiempos_${C.det}_${C.u.nombre}.html`.normalize("NFKD").replace(/[^\w.-]+/g, "_"), html, "text/html;charset=utf-8");
+  bajar(`informe_tiempos_${C.rol}_${C.det}_${C.u.nombre}.html`.normalize("NFKD").replace(/[^\w.-]+/g, "_"), html, "text/html;charset=utf-8");
 };
 
 /* ---------------- textos ---------------- */
@@ -619,7 +695,7 @@ const USO = {clasica: "Distribución sin cola marcada y proyecto típico. Es el 
   optimista: "Proyecto con diseños, licencia y predio listos, buen acceso y contratista con experiencia.",
   triangular: "Pocos datos o información muy incierta: no se confía en el valor más probable.",
   muyconservadora: "Proyecto con riesgos altos y cola derecha muy larga (zonas de difícil acceso, antecedentes de suspensiones)."};
-const BASE_TXT = `Base maestra de tiempos SIEP-IA, corte ${D.meta.corte}: contratos de obra de las Calculadoras de Trazabilidad TERMINADOS (fecha final ≤ corte y etapa de cierre), con inicio desde 2020, sin terminación anticipada, reasignación, despriorización ni formato por fases. Conteo inclusivo de días.`;
+const BASE_TXT = `Base maestra de tiempos SIEP-IA ${D.meta.version}, corte ${D.meta.corte}: pestaña llaves (una fila por llave MEN × contrato), sin llave ni número de contrato vacíos, con contratos TERMINADOS normalmente (fecha final ≤ corte), inicio desde 2020, sin reasignación, despriorización ni formato por fases; se excluyen los contratos con terminación anticipada y todas las llaves que tuvieron uno; filtrada por el rol elegido. Conteo inclusivo de días.`;
 $("#tres").innerHTML = [
   ["plazo", "1 · Plazo inicial (días)", "Lo que se pactó al firmar: de la fecha de inicio a la terminación inicial del contrato.", "terminación inicial − inicio + 1", "Contrato de 6 meses que inicia el 1 de marzo → termina el 31 de agosto → <b>184 días</b>."],
   ["bruto", "2 · Real con suspensiones (calendario)", "Lo que de verdad pasó en el calendario, incluidos los meses en que la obra estuvo detenida.", "última terminación − inicio + 1", "Si además estuvo suspendida 60 días y tuvo una prórroga de 30 → 184 + 30 + 60 = <b>274 días</b>."],
@@ -628,14 +704,18 @@ $("#tres").innerHTML = [
 $("#tres-base").textContent = "Con qué base se miden: " + BASE_TXT + " La probabilidad, la densidad y el TE principal usan la medida 3 (neta).";
 
 Object.assign(INFO, {
-  caso: {t: "Datos del caso", que: "Las características del proyecto que se va a estructurar: tipo de intervención, ubicación, monto y fechas.",
-    calc: "El detalle y la región definen la <b>clase de referencia</b>: los contratos terminados parecidos de la base maestra. Si la región tiene menos de 15, se usa la clase nacional. Fechas: días = terminación − inicio + 1; terminación = inicio + días − 1 (el día de inicio cuenta como día 1).",
+  caso: {t: "Datos del caso", que: "Las características del proyecto que se va a estructurar: tipo de contrato (rol), tipo de intervención, ubicación, monto y fechas.",
+    calc: "El rol, el detalle y la región definen la <b>clase de referencia</b>: las llaves con contratos terminados parecidos de la base maestra. Si la región tiene menos de 15 contratos distintos, se usa la clase nacional. <b>Unidad llave</b>: cada sede cuenta una vez con la duración de su contrato; <b>unidad contrato</b>: cada contrato cuenta una vez. Fechas: días = terminación − inicio + 1; terminación = inicio + días − 1 (el día de inicio cuenta como día 1).",
     interp: "Cambie la fecha de inicio y el plazo, o la fecha de terminación, y el resto se recalcula. El departamento solo sirve para ubicar la región natural.",
     ej: "Inicio 01/03/2027 con 210 días → terminación 26/09/2027. Si escribe terminación 31/12/2027, el plazo pasa a 306 días."},
-  densidad: () => ({t: "Densidad e histograma de los días netos", que: "Cómo se repartieron los días de ejecución real sin suspensiones de los contratos terminados de la clase: las barras cuentan contratos por tramo de días; la curva es una versión suavizada (densidad de núcleo).",
-    calc: "Base: plazo_real_neto_dias de cada contrato apto = (última terminación − inicio + 1) − días suspendidos. Curva: densidad gaussiana con ancho h = 0,9·min(DE, RIC/1,34)·n^−0,2 (la misma que usa el cálculo de MP). El área sombreada a la izquierda de su plazo es la probabilidad de cumplir.",
-    interp: "Donde la curva es más alta está lo más frecuente (MP). Si la curva tiene cola larga a la derecha, hay contratos que se alargan mucho: use pesos conservadores y reserve hasta la P80. Pase el cursor sobre el gráfico para leer la probabilidad de cualquier número de días.",
+  densidad: () => ({t: "Curva de probabilidad (densidad) de los días netos", que: "Una curva suave que muestra qué tan probable es cada duración de la ejecución real sin suspensiones en la clase. El área total bajo la curva es 100 %.",
+    calc: "Base: plazo_real_neto_dias de cada fila de la base PERT por llave = (última terminación − inicio + 1) − días suspendidos. Curva: densidad de núcleo gaussiana con ancho h = 0,9·min(DE, RIC/1,34)·n^−0,2 (la misma que usa el cálculo de MP). Área sombreada = probabilidad de terminar en su plazo o antes. Los puntos sobre la curva son O, MP, TE, P80 y P.",
+    interp: "Lea el área, no la altura: la altura sola no es una probabilidad. El pico es lo más frecuente (MP). Una cola larga a la derecha indica casos que se alargan mucho: pesos conservadores y reserva hasta P80. Pase el cursor para leer la probabilidad de cualquier número de días.",
     ej: "Si el área sombreada cubre la mitad de la curva, hay 50 % de probabilidad de que la ejecución real quepa en su plazo: como lanzar una moneda."}),
+  histograma: () => ({t: "Histograma de los días netos", que: "Los mismos casos de la curva, contados por tramos de días: cada barra dice cuántas llaves (o contratos) ejecutaron en ese tramo.",
+    calc: "Se agrupan los días netos en tramos del ancho elegido (15, 30, 60 o 90 días); el último tramo acumula la cola larga. Las barras verdes son tramos que terminan dentro de su plazo. Al pasar el cursor ve el conteo, el porcentaje y el acumulado.",
+    interp: "Sirve para ver los datos crudos detrás de la curva: si hay dos montañas (dos tipos de obra mezclados), tramos vacíos o pocos casos. El porcentaje de barras verdes es la probabilidad observada; la curva la suaviza. Si difieren mucho, confíe más en el conteo y revise la clase.",
+    ej: `Con tramos de 30 días: si la barra de 210–239 días mide 12, hubo 12 ${UN(C ? C.uni : "llave")} que ejecutaron en ese rango.`}),
   "kpi-prob": () => ({t: "Probabilidad de cumplir su plazo (ejecución neta)", que: "La probabilidad de que los días de ejecución real sin suspensiones no superen el plazo que usted programó.",
     calc: "Valor principal: proporción del área de la densidad de los días netos de la clase que queda a la izquierda de su plazo (probabilidad histórica suavizada). Valor secundario: modelo PERT normal con media TE (sus pesos) y σ = (P − O)/2,5631. Base: contratos de obra terminados de la base maestra.",
     interp: "Por debajo de 50 % el plazo es más corto que lo que suele tardar una obra parecida: amplíe el plazo o prevea reserva. 80 % o más es una programación holgada. No incluye suspensiones: si la obra se suspende, la fecha calendario se corre.",
@@ -677,7 +757,7 @@ Object.assign(INFO, {
     interp: "Si los contratos de monto parecido tardan más o menos que toda la clase, su proyecto probablemente también. Los montos de años distintos no están indexados: tómelo como referencia.",
     ej: "Si toda la clase tiene TE 245 y los de monto parecido 300, un proyecto grande como el suyo suele tardar más."},
   ambitos: {t: "Ámbitos: nacional y regiones naturales", que: "La misma estimación hecha con todos los contratos del país o solo con los de una región natural (Andina, Pacífica, Caribe, Orinoquía, Amazonía, Insular).",
-    calc: "Región natural del departamento del contrato (tabla region_natural_departamento.csv). Con 15 contratos o más la región tiene estimación propia; con 5 a 14 solo se describe; con menos de 5 no se muestra. El caso usa la región si tiene 15 o más; si no, la nacional.",
+    calc: "Región natural del departamento de la llave (tabla region_natural_departamento.csv). Con 15 contratos distintos o más la región tiene estimación propia (se cuentan contratos, no llaves, para que un contrato con muchas sedes no parezca muchos casos); con menos se describe y el caso usa la nacional.",
     interp: "Si una región tarda claramente más que la nacional, use su estimación; si tiene pocos contratos, use la nacional y considere la diferencia como un riesgo.",
     ej: "Si Pacífica tiene TE 260 y la nacional 240 con n suficiente, programe con 260."}
 });
@@ -694,28 +774,30 @@ function GUIA_CORTA() {
 }
 
 $("#guia").innerHTML = `<h2>Guía e interpretación</h2>
+<p><b>Base de cálculo:</b> pestaña <i>llaves</i> de la base maestra (una fila por llave MEN × contrato), sin llaves vacías ni números de contrato vacíos, con contratos terminados (fecha final ≤ corte). El <b>rol</b> filtra el tipo de contrato (obra, interventoría, …). La <b>unidad</b> puede ser la llave (cada sede cuenta) o el contrato (cada contrato una vez).</p>
 <p>Este tablero responde tres preguntas para estructurar un proyecto: <b>¿cuánto suele durar la obra?</b>, <b>¿qué tan probable es que quepa en el plazo que voy a pactar?</b> y <b>¿qué reserva debo prever?</b>. Usa la experiencia de contratos de obra del FFIE ya terminados (la <i>clase de referencia</i>), siguiendo la estimación por tres valores (PERT) del PMBOK.</p>
 <h3>1. Las tres medidas y con qué base se miden</h3><div class="tres">${$("#tres").innerHTML}</div><p class="small muted">${BASE_TXT}</p>
 <h3>2. Los escenarios</h3><ul>${SIGLAS.map(([k, t]) => `<li><b>${k}</b>: ${t}.</li>`).join("")}</ul>
 <p><b>Para dummies, sin perder rigor:</b> ordene de menor a mayor los días que tardaron 100 obras parecidas. La obra número 10 es el escenario optimista (O); la número 90, el pesimista (P); el valor que más se repite es el más probable (MP). El tiempo esperado (TE) mezcla los tres dando más peso al más probable. P80 es la obra número 80: si programa con ella, 8 de cada 10 obras parecidas habrían cabido.</p>
 <h3>3. Tiempo esperado y pesos</h3><p>TE = (wO·O + wMP·MP + wP·P)/(wO + wMP + wP). La versión clásica (1-4-1) supone una distribución beta. Cuando la distribución tiene cola larga a la derecha (algunas obras se alargan mucho), la clásica queda por debajo del promedio real: conviene 1-3-2. Si hay pocos datos, 1-1-1 (triangular) evita confiar en una moda inestable.</p>
 <table><thead><tr><th class="t">Combinación</th><th class="t">Pesos</th><th class="t">Cuándo usarla</th></tr></thead><tbody>${Object.entries(PRESETS).filter(p => p[1][1]).map(([k, p]) => `<tr><td class="t">${p[0]}</td><td class="t">${p[1].join("-")}</td><td class="t">${USO[k]}</td></tr>`).join("")}</tbody></table>
-<h3>4. Probabilidad de cumplir</h3><p>Se calcula con la <b>distribución de los días netos</b> (ejecución real sin suspensiones) de la clase: es el área bajo la curva de densidad a la izquierda del plazo programado. También se muestra la del modelo PERT normal (media TE con sus pesos, σ = (P − O)/2,5631) como contraste. <b>Ejemplo:</b> 47 % quiere decir que, de cada 100 obras parecidas, 47 ejecutaron en ese plazo o menos; con ese plazo es más probable incumplir que cumplir.</p>
-<h3>5. Ámbitos</h3><p>Nacional (todos los contratos) o región natural del proyecto. Con 15 contratos o más la región tiene estimación propia; si no, se usa la nacional. La pestaña <i>Comparar ámbitos</i> muestra cómo cambia la duración entre regiones.</p>
+<h3>4. Curva, histograma y probabilidad de cumplir</h3><p>La <b>curva de densidad</b> y el <b>histograma</b> muestran los mismos días netos: el histograma cuenta casos por tramo (datos crudos) y la curva los suaviza para leer probabilidades. Use el histograma para detectar grupos o pocos casos, y la curva para la probabilidad.</p><p>Se calcula con la <b>distribución de los días netos</b> (ejecución real sin suspensiones) de la clase: es el área bajo la curva de densidad a la izquierda del plazo programado. También se muestra la del modelo PERT normal (media TE con sus pesos, σ = (P − O)/2,5631) como contraste. <b>Ejemplo:</b> 47 % quiere decir que, de cada 100 obras parecidas, 47 ejecutaron en ese plazo o menos; con ese plazo es más probable incumplir que cumplir.</p>
+<h3>5. Ámbitos</h3><p>Nacional (todos los casos del rol) o región natural del proyecto. Con 15 contratos distintos o más la región tiene estimación propia; si no, se usa la nacional. La pestaña <i>Comparar ámbitos</i> muestra cómo cambia la duración entre regiones.</p>
 <h3>6. Fechas y conteo de días</h3><p>El día de inicio cuenta como día 1: <b>días = terminación − inicio + 1</b> y <b>terminación = inicio + días − 1</b>. Ejemplo: del 01/03/2027 al 31/03/2027 hay 31 días.</p>
-<h3>7. Límites</h3><ul><li>Solo entran contratos terminados con cierre confirmado; los que siguen en curso alargarían las cifras si se incluyeran.</li><li>Los montos están en pesos corrientes (sin ICOCED).</li><li>La región natural se asigna por departamento (Valle, Cauca y Nariño → Pacífica; Antioquia → Andina).</li><li>Es un apoyo a la estructuración: no reemplaza el cronograma ni la revisión técnica.</li></ul>`;
+<h3>7. Límites</h3><ul><li>Se excluyen los contratos con terminación anticipada (novedad TA en la ficha o etapa “terminada anticipadamente”) y todas las llaves que tuvieron uno: el contrato que reemplaza ejecuta solo el saldo de obra y su duración no es comparable.</li><li>Solo entran contratos con fecha final hasta el corte; los que siguen en curso (fecha proyectada) alargarían las cifras si se incluyeran. Algunos terminados por fecha no tienen la etapa de cierre actualizada.</li><li>Con unidad llave, un contrato con muchas sedes pesa más; la suficiencia se mide con contratos distintos.</li><li>Los montos están en pesos corrientes (sin ICOCED).</li><li>La región natural se asigna por departamento (Valle, Cauca y Nariño → Pacífica; Antioquia → Andina).</li><li>Es un apoyo a la estructuración: no reemplaza el cronograma ni la revisión técnica.</li></ul>`;
 
 /* ---------------- base maestra ---------------- */
 function renderBase() {
-  const b = D.base, m = D.meta;
+  const b = D.base, m = D.meta, ro = b.roles.map(rolTxt);
   const tab = (rows, cols) => { const txt = cols.map((c, i) => rows.some(r => typeof r[i] === "string" && r[i] !== ""));
     return `<div class="tablewrap"><table><thead><tr>${cols.map((c, i) => `<th class="${txt[i] ? "t" : ""}">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${txt[i] ? "t" : ""}">${typeof v === "number" ? fmt(v) : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
-  $("#base").innerHTML = `<div class="card"><h2>Base maestra de tiempos — versión definitiva ${esc(m.version)} (corte ${esc(m.corte)})</h2>
-<p class="hint">Generada por <code>base_tiempos_calculadora.py</code> desde la carpeta portable. Este tablero usa solo los contratos de obra aptos para PERT, sin números de contrato ni nombres.</p>
+  $("#base").innerHTML = `<div class="card"><h2>Base maestra de tiempos — versión ${esc(m.version)} (corte ${esc(m.corte)})</h2>
+<p class="hint">Generada por <code>base_tiempos_calculadora.py</code> desde la carpeta portable. El PERT y este tablero usan la hoja <b>base_pert_llaves</b>: la pestaña llaves depurada. Aquí no se muestran números de contrato, llaves ni nombres.</p>
 <div class="kpis">${b.kpis.map(([l, v, s]) => `<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${fmt(v)}</div><div class="s">${esc(s)}</div></div>`).join("")}</div></div>
+<div class="card"><h2>De la pestaña llaves a la base PERT, por rol</h2>${tab(b.embudo, ["Paso"].concat(ro).concat(["Total"]))}</div>
+<div class="grid2"><div class="card"><h2>Por qué se excluyen filas</h2>${tab(b.motivos, ["Motivo", "Filas"])}</div>
+<div class="card"><h2>Base PERT por región natural</h2>${tab(b.region, ["Región natural"].concat(ro).concat(["Contratos", "Filas"]))}</div></div>
 <div class="grid2"><div class="card"><h2>Fuentes</h2>${tab(b.fuentes, ["Archivo", "Pestaña", "Qué aporta"])}</div>
-<div class="card"><h2>Del total a los contratos aptos</h2>${tab(b.embudo, ["Paso"].concat(b.cats_embudo))}</div></div>
-<div class="grid2"><div class="card"><h2>Aptos por región natural y detalle</h2>${tab(b.region, ["Región natural"].concat(b.cats_embudo))}</div>
 <div class="card"><h2>Reglas principales</h2><ul class="small">${b.reglas.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div></div>
 <div class="card"><h2>Estructura del libro SIEP-IA_Base_Maestra_Tiempos_${esc(m.corte.replaceAll("-", ""))}.xlsx</h2>${tab(b.hojas, ["Hoja", "Una fila por", "Filas", "Contenido"])}</div>
 <div class="card"><h2>Variables principales</h2>${tab(b.variables, ["Variable", "Definición", "Unidad"])}</div>
@@ -724,10 +806,10 @@ function renderBase() {
 
 /* ---------------- descargas ---------------- */
 $("#dl").innerHTML = `<h2>Descargas</h2><p class="hint">Tablas agregadas, sin números de contrato, nombres de sedes, instituciones, contratistas ni personas. CSV con separador coma, UTF-8.</p>` + D.descargas.map(([f, d]) => `<a href="descargas/${f}" download>${esc(d)} <span class="muted">· ${f}</span></a>`).join("");
-$("#pie").innerHTML = `SIEP-IA · FFIE · base maestra versión ${esc(D.meta.version)} con corte ${esc(D.meta.corte)} · tablero generado ${esc(D.meta.generado)} · ${D.meta.n_aptos} contratos de obra aptos de ${D.meta.n_obra}. Estimación de apoyo a la estructuración; no reemplaza el cronograma ni la revisión técnica.`;
+$("#pie").innerHTML = `SIEP-IA · FFIE · base maestra versión ${esc(D.meta.version)} con corte ${esc(D.meta.corte)} · tablero generado ${esc(D.meta.generado)} · base PERT por llave: ${fmt(D.meta.n_filas)} filas de ${fmt(D.meta.n_contratos)} contratos. Estimación de apoyo a la estructuración; no reemplaza el cronograma ni la revisión técnica.`;
 
 function renderTodo() { render(); renderBase(); if ($("#tab-amb").classList.contains("on")) renderAmb(); }
-(() => { const r = recomendar(stats(filas($("#f-det").value, ambitoUsado($("#f-det").value, "REGION", $("#f-reg").value).nombre).map(x => x[4])), "tipica"); $("#w-pre").value = r.k; setPesos(PRESETS[r.k][1]); })();
+(() => { const c0 = caso(); const r = recomendar(c0.st.neto, "tipica"); $("#w-pre").value = r.k; setPesos(PRESETS[r.k][1]); })();
 renderTodo();
 </script>
 </body>
