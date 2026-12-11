@@ -32,5 +32,8 @@ V15,INFO,Contrato en curso a la fecha de corte (EN CURSO PROYECTADO),300
 V16,ADVERTENCIA,Contrato de obra sin fecha de inicio o plazo inicial,21
 V17,ADVERTENCIA,Contratos sin llave MEN asignada,3
 V18,INFO,Número de llaves distinto al No. de sedes del Resumen,29
-V19,ADVERTENCIA,Fecha final vencida sin etapa de cierre (CERRADO SIN CONFIRMAR),149
+V19,ADVERTENCIA,Fecha final ≤ corte sin etapa de cierre (se toma como TERMINADO por fecha),149
 V20,INFO,Departamentos estandarizados,1
+V21,ADVERTENCIA,Terminación anticipada por etapa sin novedad TA en la ficha (se excluye igual),31
+V22,INFO,Novedad de terminación anticipada con etapa distinta (se excluye),64
+V23,INFO,Llaves con terminación anticipada (excluidas del histórico),1

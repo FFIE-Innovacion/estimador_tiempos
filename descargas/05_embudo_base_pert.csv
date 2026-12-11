@@ -1,0 +1,8 @@
+﻿paso,OBRA,INTERVENTORIA,SUPERVISION,CONSULTORIA,OTRO,total
+Filas de la pestaña llaves (llave × contrato),2841,2689,14,7,8,5559
+…con llave MEN,2797,2656,14,7,8,5482
+…con número de contrato,2618,2234,1,6,4,4863
+…contrato TERMINADO (fecha final ≤ corte),2158,1710,1,5,4,3878
+…sin terminación anticipada en el contrato ni en la llave,2101,1686,1,4,4,3796
+…contrato apto (base PERT),2012,1665,1,4,4,3686
+Contratos distintos en la base PERT,532,328,1,2,1,864

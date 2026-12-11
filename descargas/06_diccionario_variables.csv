@@ -3,8 +3,11 @@ plazo_inicial_dias,terminación inicial − inicio + 1,días
 plazo_real_bruto_dias,última terminación − inicio + 1 (real con suspensiones),días
 dias_suspendidos,"Σ duración de S, Sx, PS, PxS, PxSx",días
 plazo_real_neto_dias,real con suspensiones − días suspendidos (real sin suspensiones),días
-prorrogas_dias,Σ días de otrosíes de prórroga (Ox),días
-estado_corte,TERMINADO / CERRADO SIN CONFIRMAR / EN CURSO PROYECTADO / SIN FECHA,texto
-region_natural,"Andina, Pacífica, Caribe, Orinoquía, Amazonía, Insular",texto
-monto_total_comprometido_contrato,TOTAL COMPROMETIDO del contrato (Información Financiera),COP corrientes
-apto_pert,1 = entra a la estimación,0/1
+estado_corte,TERMINADO (fecha final ≤ corte) / EN CURSO PROYECTADO / SIN FECHA,texto
+cierre_confirmado,1 = la etapa confirma el cierre; 0 = terminado solo por fecha,0/1
+contrato_vigente_llave,1 = contrato más reciente de la llave para ese rol; 0 = anterior (reemplazado o reasignado),0/1
+terminacion_anticipada,1 = el contrato terminó anticipadamente (novedad o etapa),0/1
+llave_terminacion_anticipada,1 = la llave tuvo algún contrato terminado anticipadamente: sale del histórico,0/1
+en_base_pert,1 = la fila llave × contrato entra a la base PERT,0/1
+region_natural,"Andina, Pacífica, Caribe, Orinoquía, Amazonía, Insular (por departamento de la llave)",texto
+monto_total_comprometido,TOTAL COMPROMETIDO de la llave en ese contrato (Información Financiera),COP corrientes
