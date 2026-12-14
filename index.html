@@ -845,7 +845,7 @@ function renderBase() {
 <div class="grid2"><div class="card"><h2>Por qué se excluyen filas</h2>${tab(b.motivos, ["Motivo", "Filas"])}</div>
 <div class="card"><h2>Base PERT por región natural</h2>${tab(b.region, ["Región natural"].concat(ro).concat(["Contratos", "Filas"]))}</div></div>
 <div class="card"><h2>Base PERT por departamento</h2><p class="hint">Suficiencia para ${esc(rolTxt(b.rol0).toLowerCase())}: estimación propia con 15 contratos distintos o más; si no, se recomienda la región natural.</p>${tab(b.depto, ["Departamento", "Región natural", "Filas " + rolTxt(b.rol0).toLowerCase(), "Contratos " + rolTxt(b.rol0).toLowerCase(), "Contratos (todos los roles)", "Filas (todos los roles)", "Suficiencia"])}</div>
-<div class="grid2"><div class="card"><h2>Fuentes</h2>${tab(b.fuentes, ["Archivo", "Pestaña", "Qué aporta"])}</div>
+<div class="grid2"><div class="card"><h2>Fuentes</h2>${tab(b.fuentes.filter(f => !/^Formulario Alertas/i.test(f[0])), ["Archivo", "Pestaña", "Qué aporta"])}</div>
 <div class="card"><h2>Reglas principales</h2><ul class="small">${b.reglas.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div></div>
 <div class="card"><h2>Estructura del libro SIEP-IA_Base_Maestra_Tiempos_${esc(m.corte.replaceAll("-", ""))}.xlsx</h2>${tab(b.hojas, ["Hoja", "Una fila por", "Filas", "Contenido"])}</div>
 <div class="card"><h2>Variables principales</h2>${tab(b.variables, ["Variable", "Definición", "Unidad"])}</div>
@@ -853,7 +853,38 @@ function renderBase() {
 }
 
 /* ---------------- descargas ---------------- */
-$("#dl").innerHTML = `<h2>Descargas</h2><p class="hint">Tablas agregadas, sin números de contrato, nombres de sedes, instituciones, contratistas ni personas. CSV con separador coma, UTF-8.</p>` + D.descargas.map(([f, d]) => `<a href="descargas/${f}" download>${esc(d)} <span class="muted">· ${f}</span></a>`).join("");
+/* Descargas protegidas: la lista de archivos va cifrada (AES-GCM, clave derivada de la contraseña con PBKDF2-SHA256).
+   La contraseña no está en este archivo; solo su efecto. Es una barrera de acceso del tablero, no una protección del servidor. */
+const DESC_CIFRADAS = {"salt": "Houv5en8D72/4/JhE/97Uw==", "iv": "X9TOPsubMh9IRoKM", "ct": "OkXNdOVmhzKQPgVzMp/ll2wlyWz0B+ucUYNbXHfTczHtnvCeQt1bmn21GAqwPG5qwVdg3fuoZdcdpLtV4x6ZpraJCj3USfdfNt+HmDCiEhxZjU0nKUH4VO8f/B+oqLXV7v0phgyS8xdEjAFGHgI6ABsYyT+VK4O1BpB9SaeUm5FsrxHjHhDjFoZ/UwmK7UwhoUTC17q08jTXk9lVFwtJgXp2MJbRGRoqmDKUbfjLfABkwBBiOc3OvLGtEpaEGk27FTy5hzLp3BmLTeeJBEzpVdF93sYtTyYOg9kE0XZuzukj1MoBRtVnb0kxDLLGebvKQfPIu52WhXF5iFoI4Io0F3UotoWD+JUgzutv8GsRhePImq8nyIoG1c3hnr2SpSZwVTuav9ocPCik2wECkDvZy7o2AGkOvltD4w1+3OYTKiLO7tleiT2Sn+m7RVT2WdiwMkDTJzW3M7BRiYVK26c+r9NDEkQpPa/KXCAnbx/P0H6pVm3ZYna+WOQWblyPuE6wEZPNsqw3fLKo0ygdZ+jo9s46jFyIA+oP2539gipEKxrqOqQoPPVvNkkskOGV+jeaQd8lK/DzhSVmgPJ06MF1SJ6IcPDlwkQMC3+Tyas6FQxKdJg7uQsSD/2GztoZ1rDN1qHw4eBn0g7i7M78kulD+r9IFvKl0o6wbY+G9076jiiex/dXptrrMThHRKxqyHofm3Es+jJCdouU7z8ph/SHwpRydDZnUK/uq1nK+lkcTo3PwFMkQUenfWx90RWuAVAihEU3dsRqyzIf+RZnrs+pnoRkCD2v/5hkfiNx25KTGW6qcV/yhUuYmNx37z5PJ7JvVEyhbkCbRIYNLI5sYcLvCF3IPd8mwQBhtY2JGfQn9mm/aNCK33Tc3AMjBILKO3ChkM0F7RyvLkIq+twlLgbu/M7SjbQYrR6a6KQzi6sNnlz+YU8RgBDtVxYKKaTw20ZhyUcQkLsdvzufs7L+v7Yogyx1k/+SprOWc/hYSGgi2SGY3dVLgdcntBa6kY1xHzGA2Iio3CrWkhOgluI53YaNrrMpFsTjzlKjQTeUt2Mov0df3t2EVMucdpRl7qy3oI20UxQPAxOUlMLiHKskJ4wbYRrJuPVYl42MwhlBegLwn4uLL6YSrQZ06J1cHygpe85trPNSiij0KBlYsBpxWFpMRhNGzF8ID+eiTsrWiIl76jM8RaM6Y1d2WtAd3xNeuNQMdVW1MJxjnhGfkyzzHE2Wx80TRZhovo2w6rdmXjug4uH7wUCzNLZ4KJBc3SYwzt+EoOR6hAezwgbWfS+doi1KdXHaTJWj3W+bnzBR7lqmDH0WNlW09+NAonaU57AOVzVOFdKVIW+JcJ36AwcFkBXAJfqQssP2/Qu2SEtzS/RnotQmQTLGybuM+A==", "iter": 600000};
+const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function abrirDescargas(clave) {
+  const C = DESC_CIFRADAS, sub = window.crypto && crypto.subtle;
+  if (!C || !sub) throw new Error("sin cifrado");
+  const base = await sub.importKey("raw", new TextEncoder().encode(clave), "PBKDF2", false, ["deriveKey"]);
+  const k = await sub.deriveKey({name: "PBKDF2", salt: b64(C.salt), iterations: C.iter, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const txt = new TextDecoder().decode(await sub.decrypt({name: "AES-GCM", iv: b64(C.iv)}, k, b64(C.ct)));
+  return JSON.parse(txt);
+}
+function pintarDescargas(lista) {
+  $("#dl").innerHTML = `<h2>Descargas</h2><p class="hint">Tablas agregadas, sin números de contrato, nombres de sedes, instituciones, contratistas ni personas. CSV con separador coma, UTF-8.</p>` +
+    lista.map(([f, d]) => `<a href="descargas/${encodeURIComponent(f)}" download>${esc(d)} <span class="muted">· ${esc(f)}</span></a>`).join("") +
+    `<div class="btns"><button class="btn sec" id="dl-cerrar">Bloquear de nuevo</button></div>`;
+  $("#dl-cerrar").onclick = pintarCandado;
+}
+function pintarCandado() {
+  $("#dl").innerHTML = `<h2>Descargas 🔒</h2><p class="hint">Esta sección está protegida. Escriba la contraseña para ver y descargar las tablas.</p>
+    <form id="dl-form" class="filters" style="max-width:420px" autocomplete="off">
+      <label>Contraseña<input id="dl-clave" type="password" inputmode="numeric" autocomplete="off" maxlength="40" required></label>
+      <div><button class="btn" type="submit">Desbloquear</button></div></form><div id="dl-msg"></div>`;
+  $("#dl-form").onsubmit = async e => {
+    e.preventDefault();
+    const msg = $("#dl-msg"), btn = $("#dl-form button"); btn.disabled = true; msg.innerHTML = `<p class="muted small">Verificando…</p>`;
+    try { pintarDescargas(await abrirDescargas($("#dl-clave").value)); }
+    catch (err) { await new Promise(r => setTimeout(r, 900)); btn.disabled = false; $("#dl-clave").value = "";
+      msg.innerHTML = `<div class="note">${err.message === "sin cifrado" ? "Las descargas no están disponibles en esta versión del tablero." : "Contraseña incorrecta."}</div>`; $("#dl-clave").focus(); }
+  };
+}
+pintarCandado();
 $("#pie").innerHTML = `SIEP-IA · FFIE · base maestra versión ${esc(D.meta.version)} con corte ${esc(D.meta.corte)} · tablero generado ${esc(D.meta.generado)} · base PERT por llave: ${fmt(D.meta.n_filas)} filas de ${fmt(D.meta.n_contratos)} contratos. Estimación de apoyo a la estructuración; no reemplaza el cronograma ni la revisión técnica.`;
 
 function renderTodo() { render(); renderBase(); if ($("#tab-amb").classList.contains("on")) renderAmb(); }
